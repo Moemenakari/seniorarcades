@@ -7,30 +7,32 @@
  * ============================================================
  */
 
-import React from 'react';
+import React, { lazy } from 'react';
+// Each page's code loads only when someone opens it (see Layout's Suspense),
+// so the first visit downloads far less JavaScript.
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ScrollToTop } from '../components/ScrollToTop';
 import { Layout } from '../components/Layout';
 import { Home } from '../pages/HomePage/HomePage';
-import { Services } from '../pages/ServicesPage/ServicesPage';
-import { Catalog } from '../pages/CatalogPage/CatalogPage';
-import { Sponsorship } from '../pages/SponsorshipPage/SponsorshipPage';
-import { BuildYourEvent } from '../pages/BuildEventPage/BuildEventPage';
-import { ProductDetails } from '../pages/ProductDetailsPage/ProductDetailsPage';
-import { AboutUs } from '../pages/AboutPage/AboutPage';
-import { ArcadeRental } from '../pages/landing/ArcadeRentalPage';
-import { BuyMachines } from '../pages/landing/BuyMachinesPage';
-import { FestivalSupply } from '../pages/landing/FestivalSupplyPage';
-import { RevenueShare } from '../pages/landing/RevenueSharePage';
-import { UniversityEvents } from '../pages/landing/UniversityEventsPage';
-import { SchoolEvents } from '../pages/landing/SchoolEventsPage';
-import { StoreOpenings } from '../pages/landing/StoreOpeningsPage';
-import { BirthdayParties } from '../pages/landing/BirthdayPartiesPage';
-import { NgoEvents } from '../pages/landing/NgoEventsPage';
-import { TripoliArea } from '../pages/landing/TripoliAreaPage';
-import { KouraArea } from '../pages/landing/KouraAreaPage';
-import { BeirutArea } from '../pages/landing/BeirutAreaPage';
-import { NotFound } from '../pages/NotFoundPage/NotFoundPage';
+const Services = lazy(() => import('../pages/ServicesPage/ServicesPage').then((m) => ({ default: m.Services })));
+const Catalog = lazy(() => import('../pages/CatalogPage/CatalogPage').then((m) => ({ default: m.Catalog })));
+const Sponsorship = lazy(() => import('../pages/SponsorshipPage/SponsorshipPage').then((m) => ({ default: m.Sponsorship })));
+const BuildYourEvent = lazy(() => import('../pages/BuildEventPage/BuildEventPage').then((m) => ({ default: m.BuildYourEvent })));
+const ProductDetails = lazy(() => import('../pages/ProductDetailsPage/ProductDetailsPage').then((m) => ({ default: m.ProductDetails })));
+const AboutUs = lazy(() => import('../pages/AboutPage/AboutPage').then((m) => ({ default: m.AboutUs })));
+const ArcadeRental = lazy(() => import('../pages/landing/ArcadeRentalPage').then((m) => ({ default: m.ArcadeRental })));
+const BuyMachines = lazy(() => import('../pages/landing/BuyMachinesPage').then((m) => ({ default: m.BuyMachines })));
+const FestivalSupply = lazy(() => import('../pages/landing/FestivalSupplyPage').then((m) => ({ default: m.FestivalSupply })));
+const RevenueShare = lazy(() => import('../pages/landing/RevenueSharePage').then((m) => ({ default: m.RevenueShare })));
+const UniversityEvents = lazy(() => import('../pages/landing/UniversityEventsPage').then((m) => ({ default: m.UniversityEvents })));
+const SchoolEvents = lazy(() => import('../pages/landing/SchoolEventsPage').then((m) => ({ default: m.SchoolEvents })));
+const StoreOpenings = lazy(() => import('../pages/landing/StoreOpeningsPage').then((m) => ({ default: m.StoreOpenings })));
+const BirthdayParties = lazy(() => import('../pages/landing/BirthdayPartiesPage').then((m) => ({ default: m.BirthdayParties })));
+const NgoEvents = lazy(() => import('../pages/landing/NgoEventsPage').then((m) => ({ default: m.NgoEvents })));
+const TripoliArea = lazy(() => import('../pages/landing/TripoliAreaPage').then((m) => ({ default: m.TripoliArea })));
+const KouraArea = lazy(() => import('../pages/landing/KouraAreaPage').then((m) => ({ default: m.KouraArea })));
+const BeirutArea = lazy(() => import('../pages/landing/BeirutAreaPage').then((m) => ({ default: m.BeirutArea })));
+const NotFound = lazy(() => import('../pages/NotFoundPage/NotFoundPage').then((m) => ({ default: m.NotFound })));
 
 export default function App() {
   return (

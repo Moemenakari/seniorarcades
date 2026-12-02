@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
 import { Navigation } from './Navigation';
 import { Footer } from './Footer';
@@ -7,7 +8,9 @@ export function Layout() {
   return (
     <div className="min-h-screen bg-white">
       <Navigation />
-      <Outlet />
+      <Suspense fallback={<div className="min-h-screen" />}>
+        <Outlet />
+      </Suspense>
       <Footer />
       <CookieConsent />
     </div>

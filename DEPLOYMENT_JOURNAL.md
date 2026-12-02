@@ -295,12 +295,12 @@ git push origin main
 🚀 NLG Backend running on http://localhost:10000
 ✅ PostgreSQL connected successfully
 ==> Your service is live 🎉
-==> Available at https://nlg-arcade-backend.onrender.com
+==> Available at https://nlg-arcade-api.vercel.app
 ```
 
 **Verified:**
 ```bash
-curl https://nlg-arcade-backend.onrender.com/api/health
+curl https://nlg-arcade-api.vercel.app/api/health
 # {"status":"OK","message":"NLG Backend Running"}
 ```
 
@@ -330,7 +330,7 @@ Without this file, refreshing any page shows 404 on Vercel.
    - Build Command: `npm run build`
    - Output Directory: `build`
 4. Environment Variable:
-   - `REACT_APP_API_URL` = `https://nlg-arcade-backend.onrender.com/api`
+   - `REACT_APP_API_URL` = `https://nlg-arcade-api.vercel.app/api`
 5. Deploy
 
 **Live URL:** `https://nlgarcadesforevents.vercel.app`
@@ -376,8 +376,8 @@ After:  "Rent or Sell Arcade Games"
 |---|---|
 | Frontend | https://nlgarcadesforevents.vercel.app |
 | Admin | https://nlg-arcade-admin.vercel.app |
-| Backend API | https://nlg-arcade-backend.onrender.com |
-| Health Check | https://nlg-arcade-backend.onrender.com/api/health |
+| Backend API | https://nlg-arcade-api.vercel.app |
+| Health Check | https://nlg-arcade-api.vercel.app/api/health |
 | GitHub Repo | https://github.com/Moemenakari/seniorarcades |
 
 ### Admin Login

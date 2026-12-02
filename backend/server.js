@@ -16,7 +16,38 @@ app.use(cors({
     callback(new Error(`CORS: Origin ${origin} not allowed`));
   },
 }));
-app.use(express.json({ limit: '10mb' }));
+app.use(express.json({ limit: '4mb' }));
+
+/**
+ * Public read-only data (catalog, ratings, gallery, locations) is the same
+ * for every visitor, so Vercel's CDN keeps a copy near the visitor for a
+ * minute and keeps serving it while it refreshes in the background. Most
+ * page views then never reach the function or the database.
+ * Anything sent with a login token is never cached.
+ */
+const PUBLIC_CACHED = [
+  /^\/api\/(products|games)(\/featured|\/\d+)?\/?$/,
+  /^\/api\/ratings\/(popular|platform\/public|game\/\d+)\/?$/,
+  /^\/api\/sponsorship\/gallery\/?$/,
+  /^\/api\/(locations|case-studies|settings)\/?$/,
+];
+app.use((req, res, next) => {
+  const isPublicRead = req.method === 'GET'
+    && !req.headers.authorization
+    && PUBLIC_CACHED.some((re) => re.test(req.path));
+  res.set('Cache-Control', 'private, no-store');
+  if (isPublicRead) {
+    // Only successful answers are cached; an error must not stick for a minute.
+    const json = res.json.bind(res);
+    res.json = (body) => {
+      if (res.statusCode < 400) {
+        res.set('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=86400');
+      }
+      return json(body);
+    };
+  }
+  next();
+});
 
 const eventRoutes = require('./routes/event.routes');
 const financeRoutes = require('./routes/finance.routes');
@@ -226,7 +257,12 @@ const initDB = async () => {
   }
 };
 
-app.listen(PORT, async () => {
-  await initDB();
-  console.log(`🚀 NLG Backend running on http://localhost:${PORT}`);
-});
+// Run the migrations once per server start (or per serverless cold start).
+initDB().catch((e) => console.error('DB init failed:', e.message));
+
+// Locally `npm start` runs a normal server; on Vercel, api/index.js imports the app.
+if (require.main === module) {
+  app.listen(PORT, () => console.log(`🚀 NLG Backend running on http://localhost:${PORT}`));
+}
+
+module.exports = app;

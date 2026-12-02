@@ -11,7 +11,7 @@ This repository contains the complete full-stack web application: public website
 |---|---|
 | 🌐 Frontend (Public Website) | https://nlgarcadesforevents.vercel.app |
 | 🛠 Admin Panel | https://nlg-arcade-admin.vercel.app |
-| ⚙️ Backend API | https://nlg-arcade-backend.onrender.com |
+| ⚙️ Backend API | https://nlg-arcade-api.vercel.app |
 | 🗄 Database | Neon PostgreSQL |
 | 🖼 Image Storage | ImageKit |
 
@@ -138,7 +138,7 @@ ALLOWED_ORIGINS=https://nlgarcadesforevents.vercel.app,https://nlg-arcade-admin.
 ### Frontend & Admin (set in Vercel dashboard)
 
 ```env
-REACT_APP_API_URL=https://nlg-arcade-backend.onrender.com/api
+REACT_APP_API_URL=https://nlg-arcade-api.vercel.app/api
 ```
 
 ---
@@ -166,7 +166,7 @@ REACT_APP_API_URL=https://nlg-arcade-backend.onrender.com/api
    - **Framework:** Create React App
    - **Build Command:** `npm run build`
    - **Output Directory:** `build`
-4. Add env var: `REACT_APP_API_URL=https://nlg-arcade-backend.onrender.com/api`
+4. Add env var: `REACT_APP_API_URL=https://nlg-arcade-api.vercel.app/api`
 5. Deploy
 
 ### Admin → Vercel

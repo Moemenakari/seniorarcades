@@ -14,10 +14,15 @@ require('dotenv').config();
 const REQUIRED = {
   DATABASE_URL: 'PostgreSQL connection string (Neon).',
   JWT_SECRET: 'Signing key for session tokens. Use a long random string.',
-  IMAGEKIT_PUBLIC_KEY: 'ImageKit public key (image uploads).',
-  IMAGEKIT_PRIVATE_KEY: 'ImageKit private key (image uploads).',
-  IMAGEKIT_URL_ENDPOINT: 'ImageKit URL endpoint, e.g. https://ik.imagekit.io/yourid',
 };
+
+// Needed only for admin image uploads. Without them the public site and the
+// rest of the API keep working; the upload route answers 503 instead.
+const OPTIONAL = ['IMAGEKIT_PUBLIC_KEY', 'IMAGEKIT_PRIVATE_KEY', 'IMAGEKIT_URL_ENDPOINT'];
+const missingOptional = OPTIONAL.filter((key) => !String(process.env[key] || '').trim());
+if (missingOptional.length) {
+  console.warn(`⚠️  Image uploads disabled, missing: ${missingOptional.join(', ')}`);
+}
 
 const missing = Object.keys(REQUIRED).filter((key) => !String(process.env[key] || '').trim());
 
@@ -25,8 +30,8 @@ if (missing.length) {
   console.error('\n❌ Cannot start: required environment variables are missing.\n');
   missing.forEach((key) => console.error(`   ${key}  —  ${REQUIRED[key]}`));
   console.error('\n   Local:      set them in backend/.env  (see backend/.env.example)');
-  console.error('   Production: set them in the Render dashboard → Environment\n');
-  process.exit(1);
+  console.error('   Production: set them in the Vercel project → Settings → Environment Variables\n');
+  throw new Error(`Missing environment variables: ${missing.join(', ')}`);
 }
 
 module.exports = {

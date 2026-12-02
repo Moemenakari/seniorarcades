@@ -8,7 +8,7 @@ const pool = new Pool({
   connectionString: DATABASE_URL,
   // Neon always requires TLS. Only a database on this machine may skip it.
   ssl: isLocal ? false : { rejectUnauthorized: false },
-  max: 10,
+  max: 3, // small: each serverless instance keeps its own pool
   keepAlive: true,
   idleTimeoutMillis: 30_000,
   // Neon scales to zero when idle; the first connection has to wait for it to wake.
