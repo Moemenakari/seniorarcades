@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * IMAGE STORAGE — IMAGEKIT
+ * IMAGE STORAGE — VERCEL BLOB (new uploads) / IMAGEKIT (older photos)
  * ============================================================
  * Same two functions the upload routes already call, so nothing
  * else in the codebase had to change:
@@ -38,9 +38,20 @@ function getImageKit() {
 
 const FOLDER = '/nlg';
 
+// New uploads go to Vercel Blob when the project has a Blob store connected.
+// Photos uploaded earlier stay on ImageKit and keep working from their URLs.
+const useBlob = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+const isBlobUrl = (url) => /\.blob\.vercel-storage\.com$/.test(new URL(url).hostname);
+
 async function uploadImage(fileBuffer, mimetype, originalName) {
   const ext = (originalName.split('.').pop() || 'jpg').toLowerCase();
   const fileName = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+
+  if (useBlob()) {
+    const { put } = require('@vercel/blob');
+    const blob = await put(`nlg/${fileName}`, fileBuffer, { access: 'public', contentType: mimetype });
+    return blob.url;
+  }
 
   const result = await getImageKit().upload({
     file: fileBuffer,
@@ -53,6 +64,14 @@ async function uploadImage(fileBuffer, mimetype, originalName) {
 }
 
 async function deleteImage(publicUrl) {
+  if (isBlobUrl(publicUrl)) {
+    const { del } = require('@vercel/blob');
+    await del(publicUrl);
+    return;
+  }
+  // An old ImageKit photo can only be removed while the ImageKit keys are set.
+  if (!IMAGEKIT_PRIVATE_KEY) return;
+
   // ImageKit deletes by file id, so the name from the URL has to be looked up.
   const name = decodeURIComponent(new URL(publicUrl).pathname.split('/').pop() || '');
   if (!name) return;
