@@ -7,6 +7,7 @@ import { ImageWithFallback } from '../../components/figma/ImageWithFallback';
 import { Seo } from '../../components/Seo';
 import { API_BASE_URL } from '../../config';
 import { productAlt } from '../../utils/productAlt';
+import { useGameCount, gamesPhrase } from '../../hooks/useGameCount';
 
 type LabelType = 'new' | 'trend' | 'sale';
 interface Game {
@@ -27,6 +28,7 @@ const SUITABILITIES = [
 ];
 
 export function Catalog() {
+  const gameCount = useGameCount();
   const navigate = useNavigate();
   const [games, setGames] = useState<Game[]>([]);
   const [loading, setLoading] = useState(true);
@@ -73,7 +75,7 @@ export function Catalog() {
     <div className="bg-white min-h-screen">
       <Seo
         title="Arcade Game Catalog for Rent in Lebanon | Next Level Game"
-        description="Browse 15 arcade, carnival and inflatable games for rent across Lebanon. For parties, festivals, schools and corporate events in Beirut, Tripoli and beyond."
+        description={`Browse ${gamesPhrase(gameCount, 'arcade, carnival and inflatable games')} for rent across Lebanon. For parties, festivals, schools and corporate events in Beirut, Tripoli and beyond.`}
         canonical="/catalog"
       />
 

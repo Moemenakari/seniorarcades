@@ -14,6 +14,7 @@ import {
 import { ImageWithFallback } from '../../components/figma/ImageWithFallback';
 import { Seo } from '../../components/Seo';
 import { Link } from 'react-router-dom';
+import { useGameCount, gamesPhrase } from '../../hooks/useGameCount';
 
 // =============================
 // DATA CONFIGURATION
@@ -22,7 +23,7 @@ const services = [
   {
     icon: Package,
     title: 'Elite Arcade Rental',
-    description: 'Pick from 15 arcade, carnival and inflatable games — from strength testers and simulators to prize machines. Every unit arrives event-ready and fully tested.',
+    description: 'Pick from {GAMES} — from strength testers and simulators to prize machines. Every unit arrives event-ready and fully tested.',
     features: ['Flexible 1-day to long-term rentals', 'All categories available', 'Preventive maintenance included', 'Rapid swap if any issue arises'],
     color: '#E53935'
   },
@@ -74,10 +75,10 @@ const eventTypes = [
   { name: 'Malls & Public Spaces', icon: MapPin },
 ];
 
-// Figures confirmed by the business owner. Events is a running total, not a
-// yearly rate.
+// Figures confirmed by the business owner, except the games count, which the
+// page fills in from the live catalog ({COUNT}). Events is a running total.
 const whyChooseUs = [
-  { title: 'Games in Fleet', description: 'Arcade, carnival and inflatable games, all available for event rental', stat: '15' },
+  { title: 'Games in Fleet', description: 'Arcade, carnival and inflatable games, all available for event rental', stat: '{COUNT}' },
   { title: 'Events Delivered', description: 'Across the whole of Lebanon, from city venues to mountain villages', stat: '1000+' },
   { title: 'Client Satisfaction', description: 'Every event we\'ve powered has left clients asking us back', stat: '100%' },
   { title: 'Years Delivering', description: 'Four years running events across Lebanon', stat: '4' },
@@ -96,6 +97,10 @@ const revenueSteps = [
 // MAIN COMPONENT
 // =============================
 export function Services() {
+  const gameCount = useGameCount();
+  const fill = (text: string) => text
+    .replace('{GAMES}', gamesPhrase(gameCount, 'arcade, carnival and inflatable games'))
+    .replace('{COUNT}', gameCount ? String(gameCount) : '…');
   return (
     <div className="bg-white">
       <Seo
@@ -144,7 +149,7 @@ export function Services() {
               <motion.div key={item.title} className="text-center"
                 initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }} transition={{ delay: index * 0.1, duration: 0.5 }}>
-                <div className="text-5xl sm:text-6xl mb-3 font-black" style={{ fontFamily: 'Montserrat, sans-serif', color: '#E53935' }}>{item.stat}</div>
+                <div className="text-5xl sm:text-6xl mb-3 font-black" style={{ fontFamily: 'Montserrat, sans-serif', color: '#E53935' }}>{fill(item.stat)}</div>
                 <h3 className="text-base font-bold mb-1" style={{ fontFamily: 'Montserrat, sans-serif', color: '#1a2332' }}>{item.title}</h3>
                 <p className="text-sm text-gray-500" style={{ fontFamily: 'Open Sans, sans-serif' }}>{item.description}</p>
               </motion.div>
@@ -176,7 +181,7 @@ export function Services() {
                     <Icon className="w-8 h-8" style={{ color: service.color === '#FFD700' ? '#1a2332' : 'white' }} />
                   </div>
                   <h3 className="text-xl mb-3" style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 700, color: '#1a2332' }}>{service.title}</h3>
-                  <p className="mb-5 text-gray-500 leading-relaxed" style={{ fontFamily: 'Open Sans, sans-serif' }}>{service.description}</p>
+                  <p className="mb-5 text-gray-500 leading-relaxed" style={{ fontFamily: 'Open Sans, sans-serif' }}>{fill(service.description)}</p>
                   <ul className="space-y-2.5">
                     {service.features.map(f => (
                       <li key={f} className="flex items-center gap-2 text-sm" style={{ fontFamily: 'Open Sans, sans-serif', color: '#444' }}>

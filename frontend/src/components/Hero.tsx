@@ -18,8 +18,10 @@ import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import SportsScoreIcon from '@mui/icons-material/SportsScore';
 import CelebrationIcon from '@mui/icons-material/Celebration';
 import ThumbUpAltIcon from '@mui/icons-material/ThumbUpAlt';
+import { useGameCount } from '../hooks/useGameCount';
 
 export function Hero() {
+  const gameCount = useGameCount();
   const scrollToCatalog = () => {
     const element = document.getElementById('catalog');
     if (element) {
@@ -159,9 +161,9 @@ export function Hero() {
             {/* Performance Stats — mini cards */}
             <div className="flex items-center gap-3 sm:gap-5 pt-3 sm:pt-5 mt-1 sm:mt-2" style={{ borderTop: '1px solid rgba(255,255,255,0.1)' }}>
               {[
-                // Figures confirmed by the business owner. "Events" is a
-                // running total, not a yearly rate.
-                { val: '15', label: 'Games', icon: SportsScoreIcon },
+                // Games follows the live catalog; the other figures were confirmed
+                // by the business owner. "Events" is a running total, not a yearly rate.
+                { val: gameCount ? String(gameCount) : '…', label: 'Games', icon: SportsScoreIcon },
                 { val: '1000+', label: 'Events', icon: CelebrationIcon },
                 { val: '100%', label: 'Satisfaction', icon: ThumbUpAltIcon },
               ].map((stat) => {

@@ -18,6 +18,7 @@ import { ImageWithFallback } from './figma/ImageWithFallback';
 import { AuthModal } from './AuthModal';
 import { getAuthToken } from '../utils/authSession';
 import { API_BASE_URL } from '../config';
+import { useGameCount } from '../hooks/useGameCount';
 
 // =============================
 // DATA CONFIGURATION
@@ -51,6 +52,7 @@ function StarRating({ rating }: { rating: number }) {
 // MAIN COMPONENT
 // =============================
 export function Testimonials() {
+  const gameCount = useGameCount();
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [loading, setLoading] = useState(true);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
@@ -289,7 +291,7 @@ export function Testimonials() {
             // displayed on the page, and the ratings table is still empty.
             { val: '1000+', label: 'Events', color: '#FFD700' },
             { val: '5.0', label: 'Avg Rating', color: '#FFD700' },
-            { val: '15', label: 'Games', color: '#E53935' },
+            { val: gameCount ? String(gameCount) : '…', label: 'Games', color: '#E53935' },
             { val: '100%', label: 'Satisfaction', color: '#E53935' },
           ].map((stat) => (
             <div

@@ -14,6 +14,7 @@
 
 import React from 'react';
 import { LandingPage } from '../../components/LandingPage';
+import { useGameCount, gamesPhrase } from '../../hooks/useGameCount';
 
 const SITE_URL = 'https://nlgarcadesforevents.vercel.app';
 
@@ -47,11 +48,12 @@ const serviceSchema = {
 };
 
 export function ArcadeRental() {
+  const gameCount = useGameCount();
   return (
     <LandingPage
       kicker="Rental Service"
       h1="Arcade Game Rental in Lebanon"
-      lead="Next Level Game rents arcade and carnival game machines for events anywhere in Lebanon. Our fleet covers 15 games and we have delivered more than 1,000 events over four years. We deliver, install, plan the power supply and staff the games, then take everything away when the event ends."
+      lead={`Next Level Game rents arcade and carnival game machines for events anywhere in Lebanon. Our fleet covers ${gamesPhrase(gameCount)} and we have delivered more than 1,000 events over four years. We deliver, install, plan the power supply and staff the games, then take everything away when the event ends.`}
       title="Arcade Game Rental in Lebanon | Next Level Game"
       description="Rent arcade and carnival games anywhere in Lebanon. Delivery, installation, power planning and on-site staff included. WhatsApp 03 919 876 for a quote."
       canonical="/services/arcade-rental"
