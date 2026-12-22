@@ -1,5 +1,5 @@
 import React from 'react';
-import { createRoot, hydrateRoot } from 'react-dom/client';
+import { createRoot } from 'react-dom/client';
 import { HelmetProvider } from 'react-helmet-async';
 import './index.css';
 import App from './app/App';
@@ -18,10 +18,7 @@ const tree = (
   </React.StrictMode>
 );
 
-// Pre-rendered pages arrive with their markup already in place; hydrating
-// reuses it instead of throwing it away and painting the page a second time.
-if (rootElement.hasChildNodes()) {
-  hydrateRoot(rootElement, tree);
-} else {
-  createRoot(rootElement).render(tree);
-}
+// Pre-rendered pages arrive with markup captured after data and animations had
+// run, which never matches React's first render, so hydrating it always failed
+// (errors #418/#423). Render fresh; crawlers still read the static HTML.
+createRoot(rootElement).render(tree);
