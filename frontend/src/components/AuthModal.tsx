@@ -3,8 +3,8 @@
  * AUTH MODAL COMPONENT
  * ============================================================
  * Purpose: Unified authentication modal with Login (phone + 
- * password), Register (phone + password + name), and Forgot 
- * Password flows.
+ * password), Register (phone + password + name), and a
+ * "forgot password" screen that sends people to WhatsApp.
  * ============================================================
  */
 
@@ -23,20 +23,15 @@ export function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
-  const [newPassword, setNewPassword] = useState('');
   const [mode, setMode] = useState<'login' | 'signup' | 'forgot'>('signup');
   const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(false);
-  const [forgotStep, setForgotStep] = useState<'phone' | 'reset'>('phone');
-  const [forgotUserName, setForgotUserName] = useState('');
 
   if (!isOpen) return null;
 
   const resetForm = () => {
-    setName(''); setPhone(''); setPassword(''); setNewPassword('');
-    setError(''); setSuccess('');
-    setForgotStep('phone'); setForgotUserName('');
+    setName(''); setPhone(''); setPassword('');
+    setError('');
   };
 
   const switchMode = (newMode: 'login' | 'signup' | 'forgot') => {
@@ -47,61 +42,27 @@ export function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    setSuccess('');
     setLoading(true);
 
     try {
-      if (mode === 'forgot') {
-        // Forgot Password Flow
-        if (forgotStep === 'phone') {
-          const res = await fetch(`${API_BASE_URL}/auth/forgot-password`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ phone }),
-          });
-          const data = await res.json();
-          if (res.ok) {
-            setForgotUserName(data.user_name || '');
-            setForgotStep('reset');
-            setSuccess(`Account found for ${data.user_name}. Please enter your new password.`);
-          } else {
-            setError(data.error || 'Phone number not found.');
-          }
-        } else {
-          // Reset step
-          const res = await fetch(`${API_BASE_URL}/auth/forgot-password`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ phone, new_password: newPassword }),
-          });
-          const data = await res.json();
-          if (res.ok) {
-            setSuccess('Password reset successfully! You can now login.');
-            setTimeout(() => switchMode('login'), 2000);
-          } else {
-            setError(data.error || 'Failed to reset password.');
-          }
-        }
-      } else {
-        // Login or Register
-        const endpoint = mode === 'signup' ? 'register' : 'login';
-        const payload = mode === 'signup' 
-          ? { name, phone, password } 
-          : { phone, password };
-        
-        const res = await fetch(`${API_BASE_URL}/auth/${endpoint}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-        const data = await res.json();
+      // Login or Register
+      const endpoint = mode === 'signup' ? 'register' : 'login';
+      const payload = mode === 'signup' 
+        ? { name, phone, password } 
+        : { phone, password };
+      
+      const res = await fetch(`${API_BASE_URL}/auth/${endpoint}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
 
-        if (res.ok) {
-          persistSession(data.token, data.user);
-          onSuccess();
-        } else {
-          setError(data.error || 'Authentication failed. Please check your details and try again.');
-        }
+      if (res.ok) {
+        persistSession(data.token, data.user);
+        onSuccess();
+      } else {
+        setError(data.error || 'Authentication failed. Please check your details and try again.');
       }
     } catch (err) {
       console.error('Network error:', err);
@@ -131,7 +92,7 @@ export function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps) {
               ? 'Sign up with your phone number to continue.' 
               : mode === 'login' 
               ? 'Login with your phone number and password.'
-              : 'Enter your phone number to reset your password.'}
+              : 'Message us on WhatsApp and we will help you get back into your account.'}
           </p>
 
           {/* Mode Tabs */}
@@ -149,50 +110,34 @@ export function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps) {
 
           {/* Messages */}
           {error && <div className="bg-red-50 text-red-600 p-3 rounded-lg text-sm mb-4">{error}</div>}
-          {success && <div className="bg-green-50 text-green-600 p-3 rounded-lg text-sm mb-4">{success}</div>}
 
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-            {/* Register: Name field */}
-            {mode === 'signup' && (
-              <input type="text" placeholder="Full Name" required value={name} onChange={e => setName(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#E53935] focus:outline-none transition-colors" />
-            )}
+          {mode === 'forgot' ? (
+            <a href="https://wa.me/9613919876" target="_blank" rel="noopener noreferrer"
+              className="block w-full text-center py-3.5 rounded-xl font-bold text-white transition-all hover:shadow-lg"
+              style={{ backgroundColor: '#E53935', fontFamily: 'Montserrat, sans-serif' }}>
+              WhatsApp 03 919 876
+            </a>
+          ) : (
+            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+              {/* Register: Name field */}
+              {mode === 'signup' && (
+                <input type="text" placeholder="Full Name" required value={name} onChange={e => setName(e.target.value)}
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#E53935] focus:outline-none transition-colors" />
+              )}
 
-            {/* Phone (all modes) */}
-            {(mode !== 'forgot' || forgotStep === 'phone') && (
               <input type="tel" placeholder="Phone Number" required value={phone} onChange={e => setPhone(e.target.value)}
                 className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#E53935] focus:outline-none transition-colors" />
-            )}
 
-            {/* Password (login + register) */}
-            {(mode === 'login' || mode === 'signup') && (
               <input type="password" placeholder="Password (min 4 characters)" required minLength={4} value={password} onChange={e => setPassword(e.target.value)}
                 className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#E53935] focus:outline-none transition-colors" />
-            )}
 
-            {/* Forgot: Reset step */}
-            {mode === 'forgot' && forgotStep === 'reset' && (
-              <>
-                {forgotUserName && (
-                  <div className="bg-blue-50 text-blue-700 p-3 rounded-lg text-sm">
-                    Account: <strong>{forgotUserName}</strong> ({phone})
-                  </div>
-                )}
-                <input type="password" placeholder="New Password (min 4 characters)" required minLength={4} value={newPassword} onChange={e => setNewPassword(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#E53935] focus:outline-none transition-colors" />
-              </>
-            )}
-            
-            <button type="submit" disabled={loading} 
-              className="w-full mt-2 py-3.5 rounded-xl font-bold text-white transition-all hover:shadow-lg disabled:opacity-70"
-              style={{ backgroundColor: '#E53935', fontFamily: 'Montserrat, sans-serif' }}>
-              {loading ? 'Processing...' : (
-                mode === 'signup' ? 'Create Account' : 
-                mode === 'login' ? 'Login' : 
-                forgotStep === 'phone' ? 'Find Account' : 'Reset Password'
-              )}
-            </button>
-          </form>
+              <button type="submit" disabled={loading} 
+                className="w-full mt-2 py-3.5 rounded-xl font-bold text-white transition-all hover:shadow-lg disabled:opacity-70"
+                style={{ backgroundColor: '#E53935', fontFamily: 'Montserrat, sans-serif' }}>
+                {loading ? 'Processing...' : mode === 'signup' ? 'Create Account' : 'Login'}
+              </button>
+            </form>
+          )}
         </div>
       </motion.div>
     </div>
