@@ -5,8 +5,6 @@ const jwt = require('jsonwebtoken');
 const { JWT_SECRET } = require('../config/env');
 const JWT_EXPIRES_IN = '30d';
 
-const otpStorage = new Map();
-
 const issueSession = (user) =>
   jwt.sign(
     { id: user.id, name: user.name, role: user.role || 'user' },
@@ -58,46 +56,6 @@ exports.login = async (req, res) => {
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
-};
-
-exports.forgotPassword = async (req, res) => {
-  const { phone, new_password } = req.body;
-  if (!phone) return res.status(400).json({ error: 'Phone number is required' });
-
-  try {
-    const user = await db.prepare('SELECT * FROM users WHERE phone = ?').get(phone.trim());
-    if (!user) return res.status(404).json({ error: 'No account found for this phone number.' });
-
-    if (new_password) {
-      const stored = otpStorage.get(phone.trim());
-      if (!stored || !stored.verified) return res.status(400).json({ error: 'Phone number verification is required before resetting password.' });
-      if (String(new_password).length < 4) return res.status(400).json({ error: 'Password must be at least 4 characters' });
-      const hash = await bcrypt.hash(new_password, 10);
-      await db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(hash, user.id);
-      otpStorage.delete(phone.trim());
-      return res.json({ success: true, message: 'Password has been reset successfully.', user_name: user.name });
-    }
-
-    const code = Math.floor(1000 + Math.random() * 9000).toString();
-    otpStorage.set(phone.trim(), { code, expires: Date.now() + 5 * 60 * 1000, verified: false });
-    console.log(`\n============================\n[SMS MOCK] Code for ${phone.trim()}: ${code}\n============================\n`);
-    return res.json({ success: true, message: 'Verification code sent (check server logs).', user_name: user.name, user_phone: user.phone });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-};
-
-exports.verifyOtp = (req, res) => {
-  const { phone, otp } = req.body;
-  if (!phone || !otp) return res.status(400).json({ error: 'Phone number and verification code are required.' });
-
-  const stored = otpStorage.get(phone.trim());
-  if (!stored) return res.status(400).json({ error: 'No verification code was requested for this number.' });
-  if (Date.now() > stored.expires) { otpStorage.delete(phone.trim()); return res.status(400).json({ error: 'Verification code has expired.' }); }
-  if (stored.code !== otp.trim()) return res.status(400).json({ error: 'Incorrect verification code.' });
-
-  otpStorage.set(phone.trim(), { ...stored, verified: true, expires: Date.now() + 5 * 60 * 1000 });
-  res.json({ success: true, message: 'Verification successful.' });
 };
 
 exports.getUsers = async (req, res) => {
