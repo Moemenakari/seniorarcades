@@ -58,6 +58,11 @@ export function FestivalSupply() {
         { label: 'Services', to: '/services' },
         { label: 'Festival Supply', to: '/services/festival-supply' },
       ]}
+      gallery={[
+        { src: '/images/events/game-cabin-night.webp', alt: 'Crowd at the Next Level Game cabin at night', name: 'Game cabin at night', width: 1200, height: 1080 },
+        { src: '/images/events/human-claw-machine.webp', alt: 'Human Claw Machine at an event', name: 'Human Claw Machine', width: 1200, height: 1080 },
+        { src: '/images/events/racing-simulator.webp', alt: 'Man driving the racing simulator', name: 'Racing simulator', width: 1100, height: 990 },
+      ]}
       sections={[
         {
           heading: 'One supplier for the whole games area',

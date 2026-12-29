@@ -20,26 +20,21 @@ import { motion, AnimatePresence } from 'framer-motion';
 // =============================
 // DATA CONFIGURATION
 // =============================
-// Towns and kinds of client only. The owner's rule: the site never names the
-// schools, universities, venues or festivals we have worked at, because
-// competitors use such a list to go after the same clients.
+// Kinds of client and areas only. The owner does not publish the names of
+// the schools, universities or venues he works with.
 const partners = [
   { name: 'Universities', type: 'school' },
   { name: 'Tripoli', type: 'location' },
-  { name: 'Schools & High Schools', type: 'school' },
+  { name: 'Schools', type: 'school' },
   { name: 'Beirut', type: 'location' },
   { name: 'Festivals', type: 'org' },
   { name: 'Koura', type: 'location' },
-  { name: 'Store Openings', type: 'org' },
-  { name: 'Akkar', type: 'location' },
   { name: 'Birthdays', type: 'org' },
+  { name: 'Akkar', type: 'location' },
+  { name: 'Store openings', type: 'org' },
   { name: 'Chekka', type: 'location' },
   { name: 'Scout Groups', type: 'org' },
-  { name: 'Amioun', type: 'location' },
   { name: 'NGOs & Associations', type: 'ngo' },
-  { name: 'Kousba', type: 'location' },
-  { name: 'Bqaakafra', type: 'location' },
-  { name: 'Kalamoun', type: 'location' },
 ];
 
 // =============================

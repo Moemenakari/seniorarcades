@@ -45,6 +45,12 @@ const PLACEHOLDERS: { url: string; alt: string }[] = [
   { url: '/images/human-claw-machine-5.svg', alt: 'Player harnessed inside the human claw machine grabbing prizes at an event in Lebanon' },
 ];
 
+/** Always first: the machine with the Next Level Game sign. */
+const LEAD_PHOTO = {
+  url: '/images/events/human-claw-machine.webp',
+  alt: 'Human Claw Machine with the Next Level Game sign, filled with plush toys at an event in Lebanon',
+};
+
 /** Opportunities a sponsor gets. */
 const OPPORTUNITIES = [
   {
@@ -194,10 +200,10 @@ export function Sponsorship() {
 
   // Real photos win; placeholders only fill the space until they exist.
   const photos = gallery.length
-    ? gallery.map((img) => ({
+    ? [LEAD_PHOTO, ...gallery.map((img) => ({
         url: img.image_url,
         alt: img.description || 'Human claw machine rental in Lebanon at a live event',
-      }))
+      }))]
     : PLACEHOLDERS;
 
   const openLightbox = (index: number) => { setLightboxIndex(index); setLightboxOpen(true); };
@@ -243,7 +249,7 @@ export function Sponsorship() {
         title="Human Claw Machine Rental in Lebanon | Next Level Game"
         description="Rent the Human Claw Machine in Lebanon for brand activations, store openings, birthdays and festivals. Branded with your logo, filled with your prizes."
         canonical="/sponsorship"
-        image={photos[0]?.url?.startsWith('http') ? photos[0].url : undefined}
+        image={gallery[0]?.image_url}
         jsonLd={jsonLd}
       />
 
@@ -283,14 +289,14 @@ export function Sponsorship() {
       <section className="py-10 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {galleryLoading ? (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               {[0, 1, 2, 3, 4].map((i) => (
                 <div key={i} className="rounded-xl animate-pulse bg-gray-200" style={{ aspectRatio: '4/3' }} />
               ))}
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                 {photos.map((photo, index) => (
                   <motion.button
                     key={photo.url}

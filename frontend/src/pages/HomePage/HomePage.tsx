@@ -4,7 +4,7 @@
  * ============================================================
  * Final Graduation Project Refactor
  * Purpose: Main landing page for Next Level Game (Arcade Lebanon).
- * Features high-impact hero, catalog overview, bento features,
+ * Features high-impact hero, event planner, catalog overview,
  * and social proof for event managers.
  * ============================================================
  */
@@ -14,7 +14,7 @@ import { Hero } from '../../components/Hero';
 import { FloatingTrustBar } from '../../components/FloatingTrustBar';
 import { CustomGames } from '../../components/CustomGames';
 import { Testimonials } from '../../components/Testimonials';
-import { BentoCards } from '../../components/BentoCards';
+import { BuildEventTeaser } from '../../components/BuildEventTeaser';
 import { FeaturedCatalog } from '../../components/FeaturedCatalog';
 import { ServiceSection } from '../../components/ServiceSection';
 import { LocationCarousel } from '../../components/LocationCarousel';
@@ -41,14 +41,9 @@ export function Home() {
       <Hero />
 
       {/* =============================
-          2.5. Games made to order
+          3. Event planner shortcut
           ============================= */}
-      <CustomGames />
-
-      {/* =============================
-          3. Value Propositions (Bento)
-          ============================= */}
-      <BentoCards />
+      <BuildEventTeaser />
 
       {/* =============================
           4. Sponsorship Banner
@@ -62,6 +57,11 @@ export function Home() {
           5. Featured Games (9 admin-selected)
           ============================= */}
       <FeaturedCatalog />
+
+      {/* =============================
+          2.5. Games made to order
+          ============================= */}
+      <CustomGames />
 
       {/* =============================
           5.5. Popular Ratings

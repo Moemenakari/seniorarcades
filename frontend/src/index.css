@@ -138,14 +138,12 @@
   }
 }
 
-/* Home hero background. It sits under a 75-92% dark overlay, so a phone
-   gets an 800px copy and only large screens get 1600px; the original
-   2070px added weight nobody could see. */
-.hero-bg {
-  background-image: url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=60");
+/* Slow sideways drift on the current hero picture. */
+@keyframes hero-pan {
+  from { object-position: 15% 50%; }
+  to   { object-position: 85% 50%; }
 }
-@media (min-width: 768px) {
-  .hero-bg {
-    background-image: url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1600&q=70");
-  }
+.hero-pan { animation: hero-pan 6s ease-in-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-pan { animation: none; }
 }
