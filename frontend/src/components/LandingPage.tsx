@@ -21,7 +21,7 @@ import { Link } from 'react-router-dom';
 import { ChevronRight, CheckCircle2, ArrowRight, MessageCircle } from 'lucide-react';
 import { Seo } from './Seo';
 import { CaseStudies } from './CaseStudies';
-import type { GalleryImage } from '../data/customDesigns';
+import type { GalleryImage } from './customDesigns';
 
 const SITE_URL = 'https://nlgarcadesforevents.vercel.app';
 const WHATSAPP_NUMBER = '9613919876';

@@ -12,7 +12,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MessageCircle } from 'lucide-react';
-import { CUSTOM_DESIGNS } from '../data/customDesigns';
+import { CUSTOM_DESIGNS } from './customDesigns';
 
 const WHATSAPP_HREF = `https://wa.me/9613919876?text=${encodeURIComponent(
   'Hi, I want a custom game made. My idea: , Event or brand: , Date: '

@@ -12,7 +12,7 @@
 
 import React from 'react';
 import { LandingPage } from '../../components/LandingPage';
-import { CUSTOM_DESIGNS } from '../../data/customDesigns';
+import { CUSTOM_DESIGNS } from '../../components/customDesigns';
 
 const SITE_URL = 'https://nlgarcadesforevents.vercel.app';
 
