@@ -1,3 +1,7 @@
 {
-  "rewrites": [{ "source": "/product/:id", "destination": "/app-shell.html" }]
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/product/[^/]+/?", "dest": "/app-shell.html" },
+    { "src": "/.*", "status": 404, "dest": "/404.html" }
+  ]
 }
