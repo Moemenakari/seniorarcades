@@ -7,7 +7,7 @@
  *
  * Built from the events records: the completed Amioun event (with
  * the machines listed in its notes) and the Kousba scouts event,
- * plus the University of Balamand, which the owner confirmed and
+ * plus a campus in the area, which the owner confirmed and
  * whose campus is in Koura. Client names are left out.
  * ============================================================
  */
@@ -23,7 +23,7 @@ const serviceSchema = {
   name: 'Arcade Game Rental in Koura',
   serviceType: 'Arcade game rental',
   description:
-    'Arcade and carnival game rental in Koura, North Lebanon, including Amioun, Kousba and the University of Balamand, delivered from Tripoli with setup and staff.',
+    'Arcade and carnival game rental in Koura, North Lebanon, including Amioun, Kousba and campus events, delivered from Tripoli with setup and staff.',
   provider: {
     '@type': 'LocalBusiness',
     name: 'Next Level Game',
@@ -43,9 +43,9 @@ export function KouraArea() {
     <LandingPage
       kicker="Koura"
       h1="Arcade Game Rental in Koura"
-      lead="Koura is a short drive from our base in Tripoli, and we have worked across it: private events in Amioun, youth and scout activities in Kousba, and campus events at the University of Balamand."
+      lead="Koura is a short drive from our base in Tripoli, and we have worked across it: private events in Amioun, youth and scout activities in Kousba, and campus events at a university in the area."
       title="Arcade Game Rental in Koura | Next Level Game"
-      description="Arcade and carnival games for events in Koura — Amioun, Kousba, Balamand and the villages around them. Delivered from Tripoli with setup and staff."
+      description="Arcade and carnival games for events in Koura — Amioun, Kousba and the villages around them. Delivered from Tripoli with setup and staff."
       canonical="/areas/koura"
       breadcrumb={[
         { label: 'Areas', to: '/areas/koura' },
@@ -68,8 +68,8 @@ export function KouraArea() {
           body: 'We have supplied games for a scouts event in Kousba. Youth groups need machines that move a large group through quickly and that work outdoors, and they usually run across a whole day or a weekend. We plan the mix around the number of children and the time you have.',
         },
         {
-          heading: 'University of Balamand',
-          body: 'The University of Balamand, whose campus sits in Koura, is one of the universities we have worked with. Campus events have their own rules — a delivery window, security at the gate, a power point agreed with facilities — and we plan them with the student committee in advance.',
+          heading: 'University events in Koura',
+          body: 'We have run campus events in Koura too. Campus events have their own rules — a delivery window, security at the gate, a power point agreed with facilities — and we plan them with the student committee in advance.',
         },
         {
           heading: 'Anywhere in Koura',
@@ -79,7 +79,7 @@ export function KouraArea() {
       faqs={[
         {
           question: 'Do you rent arcade games in Koura?',
-          answer: 'Yes. Next Level Game works across Koura from its base in Tripoli, and has supplied events in Amioun and Kousba and at the University of Balamand. Delivery, installation and staff are included.',
+          answer: 'Yes. Next Level Game works across Koura from its base in Tripoli, and has supplied events in Amioun, Kousba and on campus in the area. Delivery, installation and staff are included.',
         },
         {
           question: 'What games did you bring to Amioun?',

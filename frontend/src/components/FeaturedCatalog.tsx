@@ -14,6 +14,9 @@ interface Game {
   image_url: string; is_featured?: number;
 }
 
+/** Cards on the home page: two full rows of three. */
+const SHOWN = 6;
+
 const FALLBACK = 'https://images.unsplash.com/photo-1692554987643-2fb74a4fdccb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=600';
 
 export function FeaturedCatalog() {
@@ -22,42 +25,29 @@ export function FeaturedCatalog() {
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
 
+  // Featured games first, then the rest, so the 3-column grid is always full
+  // rows. With only two games marked featured, the old grid showed two cards
+  // and an empty gap.
   useEffect(() => {
-    const fetchAllProducts = () => {
-      fetch(`${API_BASE_URL}/products`)
-        .then(r => r.json())
-        .then(all => {
-          setGames((Array.isArray(all) ? all : []).slice(0, 9).map((item: any) => ({
-            id: item.id, title: item.name || item.title,
-            category: item.category, image_url: item.image_url || FALLBACK,
-          })));
-          setTotal(Array.isArray(all) ? all.length : 0);
-          setLoading(false);
-        })
-        .catch(() => setLoading(false));
-    };
-
-    fetch(`${API_BASE_URL}/products/featured`)
+    fetch(`${API_BASE_URL}/products`)
       .then(r => r.json())
-      .then(data => {
-        if (data.featured && data.featured.length > 0) {
-          setGames(data.featured.map((item: any) => ({
-            id: item.id,
-            title: item.name || item.title,
-            category: item.category,
-            image_url: item.image_url || FALLBACK,
-            is_featured: item.is_featured,
-          })));
-          setTotal(data.total || 0);
-          setLoading(false);
-        } else {
-          // Fallback: fetch all products if no featured set
-          fetchAllProducts();
-        }
+      .then(all => {
+        const list = Array.isArray(all) ? all : [];
+        const ordered = [
+          ...list.filter((item: any) => Number(item.is_featured) === 1),
+          ...list.filter((item: any) => Number(item.is_featured) !== 1),
+        ];
+        setGames(ordered.slice(0, SHOWN).map((item: any) => ({
+          id: item.id,
+          title: item.name || item.title,
+          category: item.category,
+          image_url: item.image_url || FALLBACK,
+          is_featured: Number(item.is_featured),
+        })));
+        setTotal(list.length);
+        setLoading(false);
       })
-      .catch(() => {
-        fetchAllProducts();
-      });
+      .catch(() => setLoading(false));
   }, []);
 
   return (

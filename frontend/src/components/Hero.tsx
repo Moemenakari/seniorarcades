@@ -114,7 +114,7 @@ export function Hero() {
               Boxing, basketball, shooting games, inflatables & more for parties, corporate events & festivals.
               We also sell arcade machines and place them in venues on revenue share.
               <br className="hidden sm:block" />
-              Call or WhatsApp: <span className="text-[#FFD700]">03 919 876</span>. Book now!
+              Call or WhatsApp: <a href="tel:+9613919876" className="text-[#FFD700] hover:underline">03 919 876</a>. Book now!
             </p>
 
             {/* Call to Actions — compact buttons on mobile */}
