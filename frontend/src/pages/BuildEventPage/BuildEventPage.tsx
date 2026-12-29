@@ -14,10 +14,9 @@ import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import InfoIcon from '@mui/icons-material/Info';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
-import { AuthModal } from '../../components/AuthModal';
 import { Seo } from '../../components/Seo';
 import { sizedImageUrl } from '../../components/figma/ImageWithFallback';
-import { getAuthToken, getStoredUser } from '../../utils/authSession';
+import { getStoredUser } from '../../utils/authSession';
 import { API_BASE_URL } from '../../config';
 import { productAlt } from '../../utils/productAlt';
 
@@ -97,7 +96,6 @@ export function BuildYourEvent() {
   });
 
   const [expandedGame, setExpandedGame] = useState<number | null>(null);
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
 
   useEffect(() => {
     const user = getStoredUser();
@@ -240,12 +238,9 @@ export function BuildYourEvent() {
     return list;
   }, [allGames, selectedGames, remainingBudget, budget, totalCost, currentType]);
 
+  // No account needed: the name and phone typed in step 5 go straight into
+  // the WhatsApp message. Asking visitors to sign up first lost bookings.
   const handleWhatsApp = () => {
-    const token = getAuthToken();
-    if (!token) {
-      setIsAuthModalOpen(true);
-      return;
-    }
     const user = getStoredUser();
     const bookingName = user?.name || contactDetails.name;
     const bookingPhone = user?.phone || contactDetails.phone;
@@ -558,7 +553,6 @@ Notes: ${contactDetails.notes || 'N/A'}`;
         </AnimatePresence>
       </div>
     </div>
-    <AuthModal isOpen={isAuthModalOpen} onClose={() => setIsAuthModalOpen(false)} onSuccess={() => { setIsAuthModalOpen(false); handleWhatsApp(); }} />
     </>
   );
 }
