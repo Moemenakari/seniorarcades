@@ -64,8 +64,7 @@ export function HeroSlideshow() {
                 sizes="(min-width: 1024px) 58vw, 100vw"
                 decoding="async"
                 {...(i === 0 ? { fetchpriority: 'high' } : {})}
-                className={`w-full h-full ${item.fit === 'contain' ? 'object-contain' : 'object-cover'} ${i === index && !paused ? 'hero-pan' : ''}`}
-                style={item.fit === 'contain' ? { backgroundColor: '#f4f0e8' } : undefined} />
+                className={`w-full h-full object-cover ${i === index && !paused ? 'hero-pan' : ''}`} />
             )}
           </div>
         ))}

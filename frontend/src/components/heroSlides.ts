@@ -8,7 +8,6 @@ export interface HeroSlide {
   to: string;
   /** Set for pictures that are designs, so nobody takes them for a photo. */
   isDesign?: boolean;
-  fit?: 'cover' | 'contain';
 }
 
 const EVENTS = '/images/events';
@@ -43,10 +42,5 @@ export const HERO_SLIDES: HeroSlide[] = [
     src: `${EVENTS}/claw-machine.webp`, srcSmall: `${EVENTS}/claw-machine-640.webp`,
     alt: 'Claw machine filled with blue and pink plush toys',
     caption: 'Claw machines', captionAr: 'الدبدوب ناطرك', to: '/catalog',
-  },
-  {
-    src: '/images/custom/custom-staff-vest.webp',
-    alt: 'Design of an orange Next Level Game staff vest with game stickers, front and back',
-    caption: 'Matching team vests', captionAr: 'حتى الجيليه منصمّمها', to: '/services/custom-games', isDesign: true, fit: 'contain',
   },
 ];

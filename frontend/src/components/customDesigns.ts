@@ -4,8 +4,6 @@ export interface GalleryImage {
   name: string;
   width: number;
   height: number;
-  /** Fills the space around a picture that is not 4:5. */
-  background?: string;
 }
 
 /** Design renders of games NLG can build to order. Not photos of finished units. */
@@ -23,13 +21,5 @@ export const CUSTOM_DESIGNS: GalleryImage[] = [
     name: 'Smash Cans Carnival Stand',
     width: 882,
     height: 1402,
-  },
-  {
-    src: '/images/custom/custom-staff-vest.webp',
-    alt: 'Design of an orange staff vest with Next Level Game branding, front and back',
-    name: 'Branded Team Vest',
-    width: 1000,
-    height: 692,
-    background: '#f4f0e8',
   },
 ];

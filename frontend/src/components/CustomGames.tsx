@@ -43,17 +43,17 @@ export function CustomGames() {
             تخيّل اللعبة، ونحنا منصنعها
           </p>
           <p className="mt-4 max-w-2xl text-base sm:text-lg text-white/80 leading-relaxed" style={{ fontFamily: 'Open Sans, sans-serif' }}>
-            Prize wheels, carnival stands, even your team's vests. If it entertains people, we can design it and build it for you in Lebanon.
+            Prize wheels, carnival stands, branded challenges for your opening or festival. If it entertains people, we can design it and build it for you in Lebanon.
           </p>
         </motion.div>
 
-        <div className="mt-8 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible">
+        <div className="mt-8 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:max-w-3xl">
           {CUSTOM_DESIGNS.map((design, index) => (
             <motion.figure key={design.src} className="w-[78%] flex-shrink-0 snap-start sm:w-auto rounded-2xl overflow-hidden bg-white"
               initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
               transition={{ delay: index * 0.12, duration: 0.55 }}>
               <img src={design.src} alt={design.alt} width={design.width} height={design.height}
-                loading="lazy" decoding="async" className="w-full aspect-[4/5] object-contain" style={{ backgroundColor: design.background ?? '#f9f9f9' }} />
+                loading="lazy" decoding="async" className="w-full aspect-[4/5] object-contain" style={{ backgroundColor: '#f9f9f9' }} />
               <figcaption className="px-4 py-3" style={{ color: '#1a2332' }}>
                 <span className="block text-base" style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 800 }}>{design.name}</span>
                 <span className="text-xs font-semibold text-gray-500">Design concept</span>

@@ -168,7 +168,7 @@ export function LandingPage({
                 <figure key={image.src}>
                   <img src={image.src} alt={image.alt} width={image.width} height={image.height}
                     loading="lazy" decoding="async"
-                    className={`w-full aspect-[4/5] ${image.src.startsWith('/images/events/') ? 'object-cover' : 'object-contain'} rounded-2xl border border-gray-200`} style={{ backgroundColor: image.background ?? '#f9f9f9' }} />
+                    className={`w-full aspect-[4/5] ${image.src.startsWith('/images/events/') ? 'object-cover' : 'object-contain'} rounded-2xl border border-gray-200`} style={{ backgroundColor: '#f9f9f9' }} />
                   <figcaption className="mt-3 font-bold" style={{ fontFamily: 'Montserrat, sans-serif', color: '#1a2332' }}>
                     {image.name}
                   </figcaption>
