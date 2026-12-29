@@ -50,8 +50,8 @@ function PartnerTag({ partner }: { partner: (typeof partners)[0] }) {
   if (partner.type === 'location') {
     return (
       <span className="flex items-center gap-1.5 px-2">
-        <LocationOnIcon className="w-3.5 h-3.5 flex-shrink-0" style={{ color: '#FFD700' }} />
-        <span style={{ fontFamily: 'Open Sans, sans-serif', fontWeight: 600, color: '#FFD700', fontSize: '12px' }}>
+        <LocationOnIcon className="w-3 h-3 flex-shrink-0" style={{ color: '#FFD700' }} />
+        <span style={{ fontFamily: 'Open Sans, sans-serif', fontWeight: 600, color: '#FFD700', fontSize: '11px' }}>
           {partner.name}
         </span>
       </span>
@@ -60,8 +60,8 @@ function PartnerTag({ partner }: { partner: (typeof partners)[0] }) {
   if (partner.type === 'school') {
     return (
       <span className="flex items-center gap-1.5 px-2">
-        <SchoolIcon className="w-3.5 h-3.5 flex-shrink-0" style={{ color: '#E53935' }} />
-        <span style={{ fontFamily: 'Open Sans, sans-serif', fontWeight: 600, color: 'rgba(255,255,255,0.9)', fontSize: '12px' }}>
+        <SchoolIcon className="w-3 h-3 flex-shrink-0" style={{ color: '#E53935' }} />
+        <span style={{ fontFamily: 'Open Sans, sans-serif', fontWeight: 600, color: 'rgba(255,255,255,0.9)', fontSize: '11px' }}>
           {partner.name}
         </span>
       </span>
@@ -70,8 +70,8 @@ function PartnerTag({ partner }: { partner: (typeof partners)[0] }) {
   if (partner.type === 'ngo') {
     return (
       <span className="flex items-center gap-1.5 px-2">
-        <FavoriteIcon className="w-3.5 h-3.5 flex-shrink-0" style={{ color: '#FFD700' }} />
-        <span style={{ fontFamily: 'Open Sans, sans-serif', fontWeight: 600, color: 'rgba(255,255,255,0.9)', fontSize: '12px' }}>
+        <FavoriteIcon className="w-3 h-3 flex-shrink-0" style={{ color: '#FFD700' }} />
+        <span style={{ fontFamily: 'Open Sans, sans-serif', fontWeight: 600, color: 'rgba(255,255,255,0.9)', fontSize: '11px' }}>
           {partner.name}
         </span>
       </span>
@@ -79,8 +79,8 @@ function PartnerTag({ partner }: { partner: (typeof partners)[0] }) {
   }
   return (
     <span className="flex items-center gap-1.5 px-2">
-      <GroupsIcon className="w-3.5 h-3.5 flex-shrink-0" style={{ color: '#E53935' }} />
-      <span style={{ fontFamily: 'Open Sans, sans-serif', fontWeight: 600, color: 'rgba(255,255,255,0.9)', fontSize: '12px' }}>
+      <GroupsIcon className="w-3 h-3 flex-shrink-0" style={{ color: '#E53935' }} />
+      <span style={{ fontFamily: 'Open Sans, sans-serif', fontWeight: 600, color: 'rgba(255,255,255,0.9)', fontSize: '11px' }}>
         {partner.name}
       </span>
     </span>
@@ -123,7 +123,7 @@ export function FloatingTrustBar() {
           transition={{ duration: 0.5, ease: 'easeOut' }}
           className="fixed bottom-0 left-0 right-0 z-50 overflow-hidden"
           style={{
-            height: '36px',
+            height: '26px',
             background: 'rgba(26, 35, 50, 0.88)',
             backdropFilter: 'blur(14px)',
             WebkitBackdropFilter: 'blur(14px)',
@@ -163,10 +163,10 @@ export function FloatingTrustBar() {
           <button
             onClick={handleDismiss}
             className="absolute right-0 top-0 bottom-0 px-3 flex items-center justify-center z-20 transition-colors hover:bg-white/10"
-            style={{ borderLeft: '1px solid rgba(255,215,0,0.2)' }}
+            style={{ borderLeft: '1px solid rgba(255,215,0,0.2)', backgroundColor: '#1a2332' }}
             aria-label="Close trust bar"
           >
-            <CloseIcon className="w-3.5 h-3.5" style={{ color: '#FFD700' }} />
+            <CloseIcon className="w-3 h-3" style={{ color: '#FFD700' }} />
           </button>
         </motion.div>
       )}

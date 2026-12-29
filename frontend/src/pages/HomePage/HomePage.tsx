@@ -4,7 +4,7 @@
  * ============================================================
  * Final Graduation Project Refactor
  * Purpose: Main landing page for Next Level Game (Arcade Lebanon).
- * Features high-impact hero, event planner, catalog overview,
+ * Features high-impact hero, catalog overview,
  * and social proof for event managers.
  * ============================================================
  */
@@ -14,7 +14,6 @@ import { Hero } from '../../components/Hero';
 import { FloatingTrustBar } from '../../components/FloatingTrustBar';
 import { CustomGames } from '../../components/CustomGames';
 import { Testimonials } from '../../components/Testimonials';
-import { BuildEventTeaser } from '../../components/BuildEventTeaser';
 import { FeaturedCatalog } from '../../components/FeaturedCatalog';
 import { ServiceSection } from '../../components/ServiceSection';
 import { LocationCarousel } from '../../components/LocationCarousel';
@@ -39,11 +38,6 @@ export function Home() {
           2. Hero Section (The Authority)
           ============================= */}
       <Hero />
-
-      {/* =============================
-          3. Event planner shortcut
-          ============================= */}
-      <BuildEventTeaser />
 
       {/* =============================
           4. Sponsorship Banner
