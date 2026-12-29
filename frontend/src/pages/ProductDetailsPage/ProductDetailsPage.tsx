@@ -68,7 +68,6 @@ export function ProductDetails() {
   const [userReview, setUserReview] = useState('');
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [requestLoginOpen, setRequestLoginOpen] = useState(false);
   const [selectedImage, setSelectedImage] = useState(0);
 
   useEffect(() => {
@@ -213,14 +212,6 @@ export function ProductDetails() {
   const whatsappNumber = "+9613919876";
   const whatsappMessage = `Hello, I'm interested in renting/booking the ${product?.name || 'product'}. Can you provide more details?`;
   const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
-  const handleRequest = () => {
-    const token = getAuthToken();
-    if (!token) {
-      setRequestLoginOpen(true);
-      return;
-    }
-    window.open(whatsappLink, '_blank');
-  };
 
   if (loading) {
     return (
@@ -372,12 +363,15 @@ export function ProductDetails() {
               {product.description || 'No description available for this product yet.'}
             </p>
 
-            <button
-              onClick={handleRequest}
-              className="w-full sm:w-auto px-8 py-3.5 bg-[#25D366] hover:bg-[#128C7E] text-white rounded-xl transition-all font-bold text-sm"
+            {/* Opens WhatsApp straight away: no account is needed to ask for a booking. */}
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block text-center w-full sm:w-auto px-8 py-3.5 bg-[#25D366] hover:bg-[#128C7E] text-white rounded-xl transition-all font-bold text-sm"
             >
               Request Booking
-            </button>
+            </a>
           </div>
         </div>
 
@@ -428,7 +422,6 @@ export function ProductDetails() {
       </div>
 
       <AuthModal isOpen={isAuthModalOpen} onClose={() => setIsAuthModalOpen(false)} onSuccess={() => { setIsAuthModalOpen(false); submitRating(); }} />
-      <AuthModal isOpen={requestLoginOpen} onClose={() => setRequestLoginOpen(false)} onSuccess={() => { setRequestLoginOpen(false); handleRequest(); }} />
     </div>
   );
 }
