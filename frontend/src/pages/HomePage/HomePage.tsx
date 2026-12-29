@@ -12,6 +12,8 @@
 import React from 'react';
 import { Hero } from '../../components/Hero';
 import { FloatingTrustBar } from '../../components/FloatingTrustBar';
+import { CustomGames } from '../../components/CustomGames';
+import { Testimonials } from '../../components/Testimonials';
 import { BentoCards } from '../../components/BentoCards';
 import { FeaturedCatalog } from '../../components/FeaturedCatalog';
 import { ServiceSection } from '../../components/ServiceSection';
@@ -37,6 +39,11 @@ export function Home() {
           2. Hero Section (The Authority)
           ============================= */}
       <Hero />
+
+      {/* =============================
+          2.5. Games made to order
+          ============================= */}
+      <CustomGames />
 
       {/* =============================
           3. Value Propositions (Bento)
@@ -70,6 +77,11 @@ export function Home() {
           6. Footprint (Where We Have Been)
           ============================= */}
       <LocationCarousel />
+
+      {/* =============================
+          7. Customer reviews
+          ============================= */}
+      <Testimonials />
     </>
   );
 }

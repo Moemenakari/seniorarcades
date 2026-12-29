@@ -35,11 +35,13 @@ const ROUTES = [
   '/sponsorship',
   '/build-your-event',
   '/about',
+  '/review',
   // Service pages — one search intent each
   '/services/arcade-rental',
   '/services/buy-arcade-machines',
   '/services/festival-supply',
   '/services/revenue-share',
+  '/services/custom-games',
   // Event-type pages — one audience each
   '/events/universities',
   '/events/schools',

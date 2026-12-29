@@ -24,6 +24,8 @@ const ArcadeRental = lazy(() => import('../pages/landing/ArcadeRentalPage').then
 const BuyMachines = lazy(() => import('../pages/landing/BuyMachinesPage').then((m) => ({ default: m.BuyMachines })));
 const FestivalSupply = lazy(() => import('../pages/landing/FestivalSupplyPage').then((m) => ({ default: m.FestivalSupply })));
 const RevenueShare = lazy(() => import('../pages/landing/RevenueSharePage').then((m) => ({ default: m.RevenueShare })));
+const CustomGamesPage = lazy(() => import('../pages/landing/CustomGamesPage').then((m) => ({ default: m.CustomGamesPage })));
+const ReviewPage = lazy(() => import('../pages/ReviewPage/ReviewPage').then((m) => ({ default: m.ReviewPage })));
 const UniversityEvents = lazy(() => import('../pages/landing/UniversityEventsPage').then((m) => ({ default: m.UniversityEvents })));
 const SchoolEvents = lazy(() => import('../pages/landing/SchoolEventsPage').then((m) => ({ default: m.SchoolEvents })));
 const StoreOpenings = lazy(() => import('../pages/landing/StoreOpeningsPage').then((m) => ({ default: m.StoreOpenings })));
@@ -48,6 +50,7 @@ export default function App() {
           <Route path="/services/buy-arcade-machines" element={<BuyMachines />} />
           <Route path="/services/festival-supply" element={<FestivalSupply />} />
           <Route path="/services/revenue-share" element={<RevenueShare />} />
+          <Route path="/services/custom-games" element={<CustomGamesPage />} />
           {/* Event-type pages — one audience each */}
           <Route path="/events/universities" element={<UniversityEvents />} />
           <Route path="/events/schools" element={<SchoolEvents />} />
@@ -61,6 +64,7 @@ export default function App() {
           <Route path="/sponsorship" element={<Sponsorship />} />
           <Route path="/build-your-event" element={<BuildYourEvent />} />
           <Route path="/product/:id" element={<ProductDetails />} />
+          <Route path="/review" element={<ReviewPage />} />
           <Route path="/about" element={<AboutUs />} />
           <Route path="*" element={<NotFound />} />
         </Route>

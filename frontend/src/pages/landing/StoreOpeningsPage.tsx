@@ -94,6 +94,7 @@ export function StoreOpenings() {
       ctaBody="Send the town, the date and how much frontage you can use. We will tell you which machines will stop people on the street."
       related={[
         { label: 'Human Claw Machine', to: '/sponsorship' },
+        { label: 'Branded games made to order', to: '/services/custom-games' },
         { label: 'Arcade game rental', to: '/services/arcade-rental' },
         { label: 'Machines for your venue', to: '/services/revenue-share' },
         { label: 'See all the games', to: '/catalog' },
