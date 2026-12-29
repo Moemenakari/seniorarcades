@@ -51,8 +51,8 @@ export function BirthdayParties() {
           heading: 'What to pick by age',
           body: 'The right machine depends almost entirely on the age of the birthday child and their guests:',
           bullets: [
-            'Young children — inflatables, Hit Mickey Mouse, carnival stands',
-            'Primary age — basketball, air hockey, Pop Win, Stopwatch',
+            'Young children — inflatables, Whack-a-Mole, carnival stands',
+            'Primary age — basketball, air hockey, Pop & Win, Stopwatch',
             'Teenagers — boxing, King of the Hammer, drift car, shooting, Reflex',
             'Mixed ages or adults too — the Human Claw Machine, which everyone queues for',
           ],
@@ -77,7 +77,7 @@ export function BirthdayParties() {
         },
         {
           question: 'Which game suits the age of my child?',
-          answer: 'Inflatables, Hit Mickey Mouse and carnival stands suit young children; basketball, air hockey and Pop Win suit primary age; boxing, King of the Hammer, the drift car and Reflex suit teenagers. The Human Claw Machine works across all ages.',
+          answer: 'Inflatables, Whack-a-Mole and carnival stands suit young children; basketball, air hockey and Pop & Win suit primary age; boxing, King of the Hammer, the drift car and Reflex suit teenagers. The Human Claw Machine works across all ages.',
         },
         {
           question: 'Will the machine fit inside my house or apartment?',

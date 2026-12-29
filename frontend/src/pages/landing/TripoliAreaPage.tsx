@@ -74,7 +74,7 @@ export function TripoliArea() {
         },
         {
           heading: 'Chekka',
-          body: 'Down the coast in Chekka we have supplied a church celebration, where a games area gives families a reason to stay after the service. Community and parish events like this work best with machines that take many players quickly, such as Hit Mickey Mouse, Pop Win and air hockey.',
+          body: 'Down the coast in Chekka we have supplied a church celebration, where a games area gives families a reason to stay after the service. Community and parish events like this work best with machines that take many players quickly, such as Whack-a-Mole, Pop & Win and air hockey.',
         },
         {
           heading: 'Up in the mountains: Bqaakafra',

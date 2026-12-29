@@ -17,7 +17,6 @@ interface Game {
 /** Cards on the home page: two full rows of three. */
 const SHOWN = 6;
 
-const FALLBACK = 'https://images.unsplash.com/photo-1692554987643-2fb74a4fdccb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=600';
 
 export function FeaturedCatalog() {
   const navigate = useNavigate();
@@ -41,7 +40,7 @@ export function FeaturedCatalog() {
           id: item.id,
           title: item.name || item.title,
           category: item.category,
-          image_url: item.image_url || FALLBACK,
+          image_url: item.image_url || '',
           is_featured: Number(item.is_featured),
         })));
         setTotal(list.length);
