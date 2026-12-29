@@ -196,7 +196,7 @@ export function Catalog() {
                     
                     <div className="grid grid-cols-2 gap-2 mt-auto">
                       <div className="bg-gray-50 rounded-lg p-2 flex flex-col justify-center border border-gray-100">
-                        <p className="text-[9px] text-gray-400 font-bold uppercase mb-0.5" style={{ fontFamily: 'Open Sans, sans-serif' }}>Space</p>
+                        <p className="text-[9px] text-gray-400 font-bold uppercase mb-0.5" style={{ fontFamily: 'Open Sans, sans-serif' }}>Size</p>
                         <p className="text-[11px] font-semibold text-gray-700 truncate">{game.space_required || 'N/A'}</p>
                       </div>
                       <div className="bg-gray-50 rounded-lg p-2 flex flex-col justify-center border border-gray-100">
@@ -210,8 +210,8 @@ export function Catalog() {
                       <div className="bg-gray-50 rounded-lg p-2 flex flex-col justify-center border border-gray-100">
                         <p className="text-[9px] text-gray-400 font-bold uppercase mb-0.5" style={{ fontFamily: 'Open Sans, sans-serif' }}>Price Range</p>
                         <p className="text-[11px] font-semibold text-gray-700 truncate" title={game.rent_price}>
-                          {typeof game.min_price === 'number' && typeof game.max_price === 'number'
-                            ? `$${game.min_price} - $${game.max_price}`
+                          {Number(game.min_price) > 0
+                            ? `$${Number(game.min_price)} - $${Math.max(Number(game.max_price) || 0, Number(game.min_price))}`
                             : (game.rent_price || 'Ask for price')}
                         </p>
                       </div>
