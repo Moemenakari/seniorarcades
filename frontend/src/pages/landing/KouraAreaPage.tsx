@@ -56,10 +56,10 @@ export function KouraArea() {
           heading: 'Amioun',
           body: 'In July 2026 we supplied a private event in Amioun, Koura\'s main town, with a mix chosen to keep every age busy at once:',
           bullets: [
-            'Pop Win — the prize game people come back to for another try',
+            'Pop & Win — the prize game people come back to for another try',
             'Catch Stick — a reflex game played in a few seconds',
             'A claw machine',
-            'Hit Mickey Mouse — the favourite with young children',
+            'Whack-a-Mole — the favourite with young children',
             'A boxing machine — the one that gets the adults competing',
           ],
         },
@@ -83,7 +83,7 @@ export function KouraArea() {
         },
         {
           question: 'What games did you bring to Amioun?',
-          answer: 'For a private event in Amioun in July 2026 we supplied Pop Win, Catch Stick, a claw machine, Hit Mickey Mouse and a boxing machine.',
+          answer: 'For a private event in Amioun in July 2026 we supplied Pop & Win, Catch Stick, a claw machine, Whack-a-Mole and a boxing machine.',
         },
         {
           question: 'Do you work with scouts and youth groups?',

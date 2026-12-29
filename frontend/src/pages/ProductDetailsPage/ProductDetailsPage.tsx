@@ -346,7 +346,7 @@ export function ProductDetails() {
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5">
               <div className="bg-gray-50 rounded-xl border border-gray-100 p-3">
-                <p className="text-[11px] uppercase tracking-wider text-gray-500 font-bold">Space Required</p>
+                <p className="text-[11px] uppercase tracking-wider text-gray-500 font-bold">Size</p>
                 <p className="text-sm font-bold text-[#1a2332]">{formatSpace(product.space_required)}</p>
               </div>
               <div className="bg-gray-50 rounded-xl border border-gray-100 p-3">

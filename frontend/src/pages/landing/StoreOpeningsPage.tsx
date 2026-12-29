@@ -54,7 +54,7 @@ export function StoreOpenings() {
             'King of the Hammer — the loudest draw we have, visible from down the street',
             'Boxing machine — a public score, so strangers start competing',
             'Human Claw Machine — the one people film and post, which carries your opening online',
-            'Pop Win and prize games — a reason to come back and try again',
+            'Pop & Win and prize games — a reason to come back and try again',
             'Inflatables — so families with children stay instead of walking on',
           ],
         },
@@ -74,7 +74,7 @@ export function StoreOpenings() {
         },
         {
           question: 'Which games work best in front of a shop?',
-          answer: 'King of the Hammer is the strongest draw because it is loud and visible from down the street. A boxing machine creates public competition, prize games such as Pop Win bring people back for another try, and the Human Claw Machine is the one people film and share.',
+          answer: 'King of the Hammer is the strongest draw because it is loud and visible from down the street. A boxing machine creates public competition, prize games such as Pop & Win bring people back for another try, and the Human Claw Machine is the one people film and share.',
         },
         {
           question: 'I only have a narrow pavement. Is that enough?',

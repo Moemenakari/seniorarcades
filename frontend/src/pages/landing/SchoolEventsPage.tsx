@@ -48,7 +48,7 @@ export function SchoolEvents() {
           body: 'A school day usually spans several age groups at once, and a machine that thrills a fifteen-year-old is wrong for a five-year-old. We split the area accordingly:',
           bullets: [
             'Kindergarten and early years — inflatables and carnival stands',
-            'Primary — Hit Mickey Mouse, basketball, air hockey, Pop Win',
+            'Primary — Whack-a-Mole, basketball, air hockey, Pop & Win',
             'Intermediate and secondary — boxing, King of the Hammer, shooting, drift car, Reflex',
             'All ages — the Human Claw Machine, which parents queue for as well',
           ],
