@@ -17,10 +17,27 @@ import {
   Instagram,
   Facebook,
 } from "lucide-react";
+import { Link } from 'react-router-dom';
 import { AuthModal } from './AuthModal';
 import { clearSession, getAuthToken } from '../utils/authSession';
 
 import logo from '../assets/logo-96.webp';
+
+// Linked from every page so search engines can reach the landing pages.
+const PAGE_LINKS = [
+  { label: 'Arcade game rental', to: '/services/arcade-rental' },
+  { label: 'Festival supply', to: '/services/festival-supply' },
+  { label: 'Buy machines', to: '/services/buy-arcade-machines' },
+  { label: 'Revenue share', to: '/services/revenue-share' },
+  { label: 'University events', to: '/events/universities' },
+  { label: 'School events', to: '/events/schools' },
+  { label: 'Store openings', to: '/events/store-openings' },
+  { label: 'Birthday parties', to: '/events/birthdays' },
+  { label: 'NGO events', to: '/events/ngo' },
+  { label: 'Tripoli & North', to: '/areas/tripoli' },
+  { label: 'Koura', to: '/areas/koura' },
+  { label: 'Beirut', to: '/areas/beirut' },
+];
 
 export function Footer() {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
@@ -170,6 +187,18 @@ export function Footer() {
             </div>
           </div>
         </div>
+
+        <nav aria-label="Services, events and areas" className="border-t border-white/20 mt-8 pt-6">
+          <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs sm:text-sm">
+            {PAGE_LINKS.map((link) => (
+              <li key={link.to}>
+                <Link to={link.to} className="text-white/70 hover:text-[#FFD700] transition-colors">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         {/* =============================
             5. LEGAL & FOOTER BOTTOM
