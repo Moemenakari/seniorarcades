@@ -1,5 +1,6 @@
 {
   "routes": [
+    { "src": "/about-us/?", "status": 301, "headers": { "Location": "/about" } },
     { "handle": "filesystem" },
     { "src": "/product/[^/]+/?", "dest": "/app-shell.html" },
     { "src": "/.*", "status": 404, "dest": "/404.html" }
