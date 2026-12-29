@@ -40,6 +40,20 @@ export function ImageWithFallback(props: ImageWithFallbackProps) {
   const { src, alt, style, className, displayWidth, priority, ...rest } = props
   const finalSrc = displayWidth ? sizedImageUrl(src, displayWidth * 2) : src
 
+  // A game with no photo yet shows a plain tile instead of a broken image.
+  if (!src) {
+    return (
+      <div
+        role="img"
+        aria-label={alt ? `${alt} (photo coming soon)` : 'Photo coming soon'}
+        className={`flex items-center justify-center bg-gray-100 text-gray-400 text-sm font-semibold ${className ?? ''}`}
+        style={style}
+      >
+        Photo coming soon
+      </div>
+    )
+  }
+
   return didError ? (
     <div
       className={`inline-block bg-gray-100 text-center align-middle ${className ?? ''}`}

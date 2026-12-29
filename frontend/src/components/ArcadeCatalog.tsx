@@ -57,7 +57,7 @@ export function ArcadeCatalog() {
           id: item.id,
           title: item.name || item.title,
           category: item.category,
-          image: item.image_url || 'https://images.unsplash.com/photo-1692554987643-2fb74a4fdccb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwaW5iYWxsJTIwYXJjYWRlJTIwbWFjaGluZXxlbnwxfHx8fDE3NzIyOTE3NjN8MA&ixlib=rb-4.1.0&q=80&w=600',
+          image: item.image_url || '',
           label: item.status === 'active' ? { type: 'new' as LabelType, text: 'AVAILABLE' } : undefined,
         }));
         setGames(formattedData);
