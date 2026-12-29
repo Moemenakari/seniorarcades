@@ -14,7 +14,6 @@ import { Hero } from '../../components/Hero';
 import { FloatingTrustBar } from '../../components/FloatingTrustBar';
 import { CustomGames } from '../../components/CustomGames';
 import { Testimonials } from '../../components/Testimonials';
-import { BuildEventTeaser } from '../../components/BuildEventTeaser';
 import { FeaturedCatalog } from '../../components/FeaturedCatalog';
 import { ServiceSection } from '../../components/ServiceSection';
 import { LocationCarousel } from '../../components/LocationCarousel';
@@ -40,10 +39,6 @@ export function Home() {
           ============================= */}
       <Hero />
 
-      {/* =============================
-          3. Event planner shortcut
-          ============================= */}
-      <BuildEventTeaser />
 
       {/* =============================
           4. Sponsorship Banner
