@@ -96,7 +96,7 @@ export function ArcadeRental() {
         },
         {
           heading: 'Who rents from us',
-          body: 'Universities and schools are our most frequent clients — we have run days at Balamand, BAU, AUB, LIU and USJ — alongside NGOs and associations, kindergartens, store openings in Beirut and Tripoli, festivals, and private birthdays. Each of those needs a different mix: a birthday wants two or three machines a child can play alone, while a festival needs machines that keep a long queue moving.',
+          body: 'Universities and schools are our most frequent clients — we have run days on campuses across Lebanon — alongside NGOs and associations, kindergartens, store openings in Beirut and Tripoli, festivals, and private birthdays. Each of those needs a different mix: a birthday wants two or three machines a child can play alone, while a festival needs machines that keep a long queue moving.',
         },
         {
           heading: 'How to book',

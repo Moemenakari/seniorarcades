@@ -40,6 +40,7 @@ export function Hero() {
           </p>
           <p className="mt-1.5 text-sm sm:text-base text-gray-300 leading-relaxed" style={{ fontFamily: 'Open Sans, sans-serif' }}>
             Boxing, basketball, shooting games, inflatables & more for parties, corporate events & festivals.
+            {' '}Call us: <a href="tel:+9613919876" className="text-[#FFD700] hover:underline whitespace-nowrap">03 919 876</a>
           </p>
           <p className="mt-2 text-xs sm:text-sm text-gray-400">
             {stats.map((stat, i) => (
