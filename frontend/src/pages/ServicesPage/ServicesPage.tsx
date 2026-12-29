@@ -339,7 +339,7 @@ export function Services() {
           <motion.div className="text-center"
             initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }} transition={{ duration: 0.6 }}>
-            <a href="https://wa.me/96103919876?text=Hi%2C%20I%27d%20like%20to%20request%20a%20space%20takeover%20consultation." target="_blank" rel="noopener noreferrer">
+            <a href="https://wa.me/9613919876?text=Hi%2C%20I%27d%20like%20to%20request%20a%20space%20takeover%20consultation." target="_blank" rel="noopener noreferrer">
               <button className="px-12 py-5 rounded-xl text-xl sm:text-2xl transition-all duration-300 hover:shadow-2xl hover:scale-105 inline-flex items-center gap-3"
                 style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 700, backgroundColor: '#FFD700', color: '#1a2332', boxShadow: '0 10px 30px rgba(255,215,0,0.3)' }}>
                 Request a Space Takeover Consultation
@@ -395,6 +395,7 @@ export function Services() {
               { label: 'Complete festival supply', to: '/services/festival-supply' },
               { label: 'Buy arcade machines', to: '/services/buy-arcade-machines' },
               { label: 'Machines for your venue — revenue share', to: '/services/revenue-share' },
+              { label: 'Custom games made for you', to: '/services/custom-games' },
               { label: 'University events', to: '/events/universities' },
               { label: 'School fun days & fairs', to: '/events/schools' },
               { label: 'Store openings', to: '/events/store-openings' },
@@ -428,7 +429,7 @@ export function Services() {
               Join the organisers behind more than 1,000 events we have delivered. Let's talk about what we can build together.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="https://wa.me/96103919876" target="_blank" rel="noopener noreferrer">
+              <a href="https://wa.me/9613919876" target="_blank" rel="noopener noreferrer">
                 <button className="px-10 py-4 rounded-lg text-lg transition-all duration-300 hover:shadow-xl hover:scale-105 flex items-center justify-center gap-2 font-bold"
                   style={{ fontFamily: 'Open Sans, sans-serif', backgroundColor: '#FFD700', color: '#1a2332' }}>
                   Get a Free Quote <ArrowRight className="w-5 h-5" />

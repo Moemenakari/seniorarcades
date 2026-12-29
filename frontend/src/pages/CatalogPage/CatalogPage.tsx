@@ -212,7 +212,7 @@ export function Catalog() {
       <section className="py-12 border-t border-gray-100">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <p className="text-gray-500 mb-4" style={{ fontFamily: 'Open Sans, sans-serif' }}>Don't see what you need? We add new machines regularly.</p>
-          <a href="https://wa.me/96103919876" target="_blank" rel="noopener noreferrer"
+          <a href="https://wa.me/9613919876" target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-white font-bold text-sm transition-all hover:scale-105 hover:shadow-xl"
             style={{ backgroundColor: '#25D366', fontFamily: 'Montserrat, sans-serif' }}>
             Contact on WhatsApp

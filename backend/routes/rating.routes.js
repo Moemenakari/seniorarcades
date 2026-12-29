@@ -14,6 +14,8 @@ router.get('/platform/public', ratingController.getPublicPlatformRatings);
 
 // Admin moderation routes
 router.get('/admin/list', adminProtect, ratingController.getRatingsAdmin);
+router.patch('/admin/platform/:id/hide', adminProtect, ratingController.hidePlatformRating);
+router.delete('/admin/platform/:id', adminProtect, ratingController.deletePlatformRating);
 router.patch('/admin/:id/hide', adminProtect, ratingController.hideRating);
 router.delete('/admin/:id', adminProtect, ratingController.deleteRating);
 

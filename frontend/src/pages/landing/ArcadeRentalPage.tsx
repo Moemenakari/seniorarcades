@@ -43,7 +43,7 @@ const serviceSchema = {
   availableChannel: {
     '@type': 'ServiceChannel',
     servicePhone: '+961-3-919-876',
-    serviceUrl: 'https://wa.me/96103919876',
+    serviceUrl: 'https://wa.me/9613919876',
   },
 };
 

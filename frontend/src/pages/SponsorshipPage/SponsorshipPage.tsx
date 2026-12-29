@@ -31,7 +31,7 @@ interface GalleryImage {
 }
 
 const WHATSAPP =
-  'https://wa.me/96103919876?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Human%20Claw%20Machine.';
+  'https://wa.me/9613919876?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Human%20Claw%20Machine.';
 
 /**
  * Shown until real photos are uploaded through the admin panel.

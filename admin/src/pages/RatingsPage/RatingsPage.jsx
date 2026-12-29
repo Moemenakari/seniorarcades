@@ -35,14 +35,14 @@ const Ratings = () => {
     fetchRatings();
   }, []);
 
-  const toggleHide = async (id) => {
-    await axios.patch(`${API}/ratings/admin/${id}/hide`);
+  const toggleHide = async (id, base = 'admin') => {
+    await axios.patch(`${API}/ratings/${base}/${id}/hide`);
     fetchRatings();
   };
 
-  const deleteRating = async (id) => {
+  const deleteRating = async (id, base = 'admin') => {
     if (!window.confirm('Delete this rating permanently?')) return;
-    await axios.delete(`${API}/ratings/admin/${id}`);
+    await axios.delete(`${API}/ratings/${base}/${id}`);
     fetchRatings();
   };
 
@@ -116,6 +116,14 @@ const Ratings = () => {
               <p className="font-bold text-slate-800">{r.user_name} ({r.user_phone || 'No phone'})</p>
               <p className="text-sm text-slate-500">{formatDate(r.created_at)} - {r.rating}/5</p>
               {r.review ? <p className="text-sm text-slate-700 mt-2">{r.review}</p> : null}
+              <div className="flex gap-2 mt-3">
+                <button onClick={() => toggleHide(r.id, 'admin/platform')} className="px-3 py-2 rounded-lg border border-slate-200 text-sm font-bold hover:bg-slate-50 flex items-center gap-2">
+                  <EyeOff className="w-4 h-4" /> {r.is_hidden ? 'Unhide' : 'Hide'}
+                </button>
+                <button onClick={() => deleteRating(r.id, 'admin/platform')} className="px-3 py-2 rounded-lg border border-red-200 text-red-600 text-sm font-bold hover:bg-red-50 flex items-center gap-2">
+                  <Trash2 className="w-4 h-4" /> Delete
+                </button>
+              </div>
             </div>
           ))}
           {platformRatings.length === 0 ? <p className="text-slate-500">No website ratings yet.</p> : null}

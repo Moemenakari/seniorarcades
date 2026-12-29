@@ -1,16 +1,27 @@
 const db = require('../config/db');
 
+const MAX_REVIEW_LENGTH = 600;
+
+/** Returns a clean { rating, review }, or null when the rating is not 1-5. */
+function readRating({ rating, review }) {
+  const value = Number(rating);
+  if (!Number.isInteger(value) || value < 1 || value > 5) return null;
+  const text = typeof review === 'string' ? review.trim().slice(0, MAX_REVIEW_LENGTH) : '';
+  return { rating: value, review: text || null };
+}
+
 exports.rateGame = async (req, res) => {
-  const { productId, rating, review } = req.body;
+  const { productId } = req.body;
   const userId = req.user.id;
-  if (!productId || !rating) return res.status(400).json({ error: 'Product ID and rating are required' });
+  const input = readRating(req.body);
+  if (!productId || !input) return res.status(400).json({ error: 'Product ID and a rating from 1 to 5 are required' });
   try {
     await db.prepare(`
       INSERT INTO game_ratings (user_id, product_id, rating, review)
       VALUES (?, ?, ?, ?)
       ON CONFLICT(user_id, product_id)
       DO UPDATE SET rating = excluded.rating, review = excluded.review
-    `).run(userId, productId, rating, review || null);
+    `).run(userId, productId, input.rating, input.review);
     res.json({ success: true, message: 'Game rated successfully' });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -18,16 +29,16 @@ exports.rateGame = async (req, res) => {
 };
 
 exports.ratePlatform = async (req, res) => {
-  const { rating, review } = req.body;
   const userId = req.user.id;
-  if (!rating) return res.status(400).json({ error: 'Rating is required' });
+  const input = readRating(req.body);
+  if (!input) return res.status(400).json({ error: 'A rating from 1 to 5 is required' });
   try {
     await db.prepare(`
       INSERT INTO platform_ratings (user_id, rating, review)
       VALUES (?, ?, ?)
       ON CONFLICT(user_id)
       DO UPDATE SET rating = excluded.rating, review = excluded.review
-    `).run(userId, rating, review || null);
+    `).run(userId, input.rating, input.review);
     res.json({ success: true, message: 'Platform rated successfully' });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -68,7 +79,7 @@ exports.getPopularRatings = async (req, res) => {
 exports.getPublicPlatformRatings = async (req, res) => {
   try {
     const ratings = await db.prepare(`
-      SELECT pr.*, u.name as user_name
+      SELECT pr.id, pr.rating, pr.review, pr.created_at, u.name as user_name
       FROM platform_ratings pr
       JOIN users u ON pr.user_id = u.id
       WHERE COALESCE(pr.is_hidden, 0) = 0
@@ -103,7 +114,7 @@ exports.getRatingsAdmin = async (req, res) => {
       `).all(),
       db.prepare(`
         SELECT pr.id, u.name as user_name, u.phone as user_phone,
-          pr.rating, pr.review, pr.created_at
+          pr.rating, pr.review, COALESCE(pr.is_hidden, 0) as is_hidden, pr.created_at
         FROM platform_ratings pr
         JOIN users u ON pr.user_id = u.id
         ORDER BY pr.created_at DESC
@@ -115,24 +126,30 @@ exports.getRatingsAdmin = async (req, res) => {
   }
 };
 
-exports.hideRating = async (req, res) => {
+/** Moderation works the same way on both tables; the names are fixed here, never user input. */
+const hideIn = (table) => async (req, res) => {
   try {
-    const rating = await db.prepare('SELECT id, is_hidden FROM game_ratings WHERE id = ?').get(req.params.id);
+    const rating = await db.prepare(`SELECT id, is_hidden FROM ${table} WHERE id = ?`).get(req.params.id);
     if (!rating) return res.status(404).json({ error: 'Rating not found' });
     const nextHidden = rating.is_hidden ? 0 : 1;
-    await db.prepare('UPDATE game_ratings SET is_hidden = ? WHERE id = ?').run(nextHidden, req.params.id);
+    await db.prepare(`UPDATE ${table} SET is_hidden = ? WHERE id = ?`).run(nextHidden, req.params.id);
     res.json({ success: true, is_hidden: nextHidden });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 };
 
-exports.deleteRating = async (req, res) => {
+const deleteFrom = (table) => async (req, res) => {
   try {
-    const result = await db.prepare('DELETE FROM game_ratings WHERE id = ?').run(req.params.id);
+    const result = await db.prepare(`DELETE FROM ${table} WHERE id = ?`).run(req.params.id);
     if (!result.changes) return res.status(404).json({ error: 'Rating not found' });
     res.json({ success: true });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 };
+
+exports.hideRating = hideIn('game_ratings');
+exports.deleteRating = deleteFrom('game_ratings');
+exports.hidePlatformRating = hideIn('platform_ratings');
+exports.deletePlatformRating = deleteFrom('platform_ratings');

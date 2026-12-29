@@ -34,7 +34,7 @@ export function AboutUs() {
   const handleWhatsApp = () => {
     const waMsg = 'Hello! I am contacting you from the Next Level Game website. I would like to request an event.';
     const details = showQuickForm && quickForm.name ? `\nMy name is: ${quickForm.name}\nMy phone is: ${quickForm.phone}` : '';
-    const waLink = `https://wa.me/96103919876?text=${encodeURIComponent(waMsg + details)}`;
+    const waLink = `https://wa.me/9613919876?text=${encodeURIComponent(waMsg + details)}`;
     window.open(waLink, '_blank');
   };
 

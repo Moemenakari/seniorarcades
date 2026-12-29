@@ -208,7 +208,7 @@ export function ProductDetails() {
     };
   }, [product, images, ratings, averageRating]);
 
-  const whatsappNumber = "+96103919876";
+  const whatsappNumber = "+9613919876";
   const whatsappMessage = `Hello, I'm interested in renting/booking the ${product?.name || 'product'}. Can you provide more details?`;
   const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
   const handleRequest = () => {
@@ -338,7 +338,7 @@ export function ProductDetails() {
             ) : (
               <div className="rounded-2xl border border-gray-200 bg-gray-50 p-4 mb-5">
                 <p className="text-sm font-bold text-[#1a2332]">Ask for price</p>
-                <a href={`https://wa.me/96103919876?text=${encodeURIComponent(`Hi, what is the rental price of the ${product.name}?`)}`}
+                <a href={`https://wa.me/9613919876?text=${encodeURIComponent(`Hi, what is the rental price of the ${product.name}?`)}`}
                   target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#128C7E] hover:underline">
                   WhatsApp 03 919 876
                 </a>

@@ -29,6 +29,7 @@ const PAGE_LINKS = [
   { label: 'Festival supply', to: '/services/festival-supply' },
   { label: 'Buy machines', to: '/services/buy-arcade-machines' },
   { label: 'Revenue share', to: '/services/revenue-share' },
+  { label: 'Custom games', to: '/services/custom-games' },
   { label: 'University events', to: '/events/universities' },
   { label: 'School events', to: '/events/schools' },
   { label: 'Store openings', to: '/events/store-openings' },
@@ -37,6 +38,7 @@ const PAGE_LINKS = [
   { label: 'Tripoli & North', to: '/areas/tripoli' },
   { label: 'Koura', to: '/areas/koura' },
   { label: 'Beirut', to: '/areas/beirut' },
+  { label: 'Leave a review', to: '/review' },
 ];
 
 export function Footer() {

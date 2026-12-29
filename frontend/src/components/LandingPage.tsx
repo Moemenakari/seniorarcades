@@ -21,9 +21,10 @@ import { Link } from 'react-router-dom';
 import { ChevronRight, CheckCircle2, ArrowRight, MessageCircle } from 'lucide-react';
 import { Seo } from './Seo';
 import { CaseStudies } from './CaseStudies';
+import type { GalleryImage } from '../data/customDesigns';
 
 const SITE_URL = 'https://nlgarcadesforevents.vercel.app';
-const WHATSAPP_NUMBER = '96103919876';
+const WHATSAPP_NUMBER = '9613919876';
 
 export interface FaqItem {
   question: string;
@@ -68,6 +69,9 @@ export interface LandingPageProps {
   related?: LandingLink[];
   /** Extra structured data (Service, Product, ...) for this page. */
   jsonLd?: object[];
+  /** Pictures shown between the hero and the body. */
+  gallery?: GalleryImage[];
+  galleryNote?: string;
   /** Area names; shows recorded case studies whose place matches one. */
   caseStudyPlaces?: string[];
 }
@@ -75,7 +79,7 @@ export interface LandingPageProps {
 export function LandingPage({
   kicker, h1, lead, title, description, canonical,
   breadcrumb, sections, faqs, whatsappMessage,
-  ctaHeading, ctaBody, related = [], jsonLd = [], caseStudyPlaces,
+  ctaHeading, ctaBody, related = [], jsonLd = [], caseStudyPlaces, gallery = [], galleryNote,
 }: LandingPageProps) {
   const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
 
@@ -154,6 +158,27 @@ export function LandingPage({
           </motion.div>
         </div>
       </section>
+
+      {/* ── GALLERY ── */}
+      {gallery.length > 0 && (
+        <section className="pt-16 sm:pt-20">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {gallery.map(image => (
+                <figure key={image.src}>
+                  <img src={image.src} alt={image.alt} width={image.width} height={image.height}
+                    loading="lazy" decoding="async"
+                    className="w-full aspect-[4/5] object-contain rounded-2xl border border-gray-200" style={{ backgroundColor: '#f9f9f9' }} />
+                  <figcaption className="mt-3 font-bold" style={{ fontFamily: 'Montserrat, sans-serif', color: '#1a2332' }}>
+                    {image.name}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            {galleryNote && <p className="mt-4 text-gray-500" style={{ fontFamily: 'Open Sans, sans-serif' }}>{galleryNote}</p>}
+          </div>
+        </section>
+      )}
 
       {/* ── BODY SECTIONS ── */}
       <section className="py-16 sm:py-20">
