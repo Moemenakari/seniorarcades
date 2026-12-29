@@ -377,6 +377,21 @@ export function Services() {
       </section>
 
       {/* ── 8. DETAIL PAGES ── */}
+      <section className="pt-20">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-2 gap-8 items-center">
+          <img src="/images/custom/custom-staff-vest.webp" width={1000} height={692} loading="lazy" decoding="async"
+            alt="Design of an orange staff vest with Next Level Game branding, back and front" className="w-full h-auto rounded-2xl" />
+          <div>
+            <h2 className="text-3xl mb-3" style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 700, color: '#1a2332' }}>
+              Branded team vests
+            </h2>
+            <p className="text-lg text-gray-600" style={{ fontFamily: 'Open Sans, sans-serif' }}>
+              We design matching vests for the team running your event, in your colours and with your logo. The picture is our own design.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Each link is a page written for one search intent, so the
           detail lives there and this page stays an overview. */}
       <section className="py-20">

@@ -61,6 +61,11 @@ export function ArcadeRental() {
         { label: 'Services', to: '/services' },
         { label: 'Arcade Rental', to: '/services/arcade-rental' },
       ]}
+      gallery={[
+        { src: '/images/events/boxing-machine.webp', alt: 'Orange boxing machine with punch bag and football kick', name: 'Boxing machine', width: 900, height: 1361 },
+        { src: '/images/events/claw-machine-tall.webp', alt: 'Claw machine filled with plush toys', name: 'Claw machine', width: 900, height: 1189 },
+        { src: '/images/events/whack-a-mole.webp', alt: 'Player at the whack-a-mole machine', name: 'Whack-a-mole', width: 900, height: 1125 },
+      ]}
       sections={[
         {
           heading: 'What you can rent',

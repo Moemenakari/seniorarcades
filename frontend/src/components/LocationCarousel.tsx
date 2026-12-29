@@ -3,13 +3,13 @@
  * LOCATION CAROUSEL COMPONENT
  * ============================================================
  * Final Graduation Project Refactor
- * Purpose: Auto-sliding showcase of locations where NLG has operated.
- * Features: Infinite loop scroll, dynamic data from API.
+ * Purpose: Hand-scrolled showcase of locations where NLG has operated.
+ * Features: Native swipe and trackpad scrolling, dynamic data from API.
  * Admin can add locations; they appear here automatically.
  * ============================================================
  */
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import PlaceIcon from '@mui/icons-material/Place';
 import { ImageWithFallback } from './figma/ImageWithFallback';
@@ -24,8 +24,6 @@ interface Location {
 export function LocationCarousel() {
   const [locations, setLocations] = useState<Location[]>([]);
   const [loading, setLoading] = useState(true);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [trackWidth, setTrackWidth] = useState(0);
 
   useEffect(() => {
     fetch(`${API_BASE_URL}/locations`)
@@ -39,17 +37,6 @@ export function LocationCarousel() {
         setLoading(false);
       });
   }, []);
-
-  // Measure single-set width after locations load
-  useEffect(() => {
-    if (locations.length > 0 && trackRef.current) {
-      // trackRef contains 2 copies; half is one set
-      setTrackWidth(trackRef.current.scrollWidth / 2);
-    }
-  }, [locations]);
-
-  // Double for seamless loop
-  const doubled = locations.length > 0 ? [...locations, ...locations] : [];
 
   return (
     <section className="py-8 sm:py-14 bg-[#f8f9fb] overflow-hidden">
@@ -104,36 +91,15 @@ export function LocationCarousel() {
         </div>
       )}
 
-      {/* Scrolling Container — CSS keyframe approach so it adapts to real content width */}
+      {/* w-max with mx-auto centres a short row and lets a long one scroll */}
       {!loading && locations.length > 0 && (
-        <>
-          {/* Inject dynamic keyframe into a style tag */}
-          {trackWidth > 0 && (
-            <style>{`
-              @keyframes nlg-scroll {
-                0%   { transform: translateX(0); }
-                100% { transform: translateX(-${trackWidth}px); }
-              }
-              .nlg-carousel-track {
-                animation: nlg-scroll ${Math.max(locations.length * 4, 20)}s linear infinite;
-                will-change: transform;
-              }
-              .nlg-carousel-track:hover {
-                animation-play-state: paused;
-              }
-            `}</style>
-          )}
-
-          <div className="relative flex items-center overflow-hidden" style={{ maskImage: 'linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)' }}>
-            <div
-              ref={trackRef}
-              className={`flex gap-4 sm:gap-6 ${trackWidth > 0 ? 'nlg-carousel-track' : ''}`}
-              style={{ paddingLeft: '16px' }}
-            >
-              {doubled.map((loc, index) => (
+        <div className="overflow-x-auto snap-x snap-proximity overscroll-x-contain pb-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E53935]"
+          tabIndex={0} role="region" aria-label="Where we have been, scroll sideways">
+          <div className="flex w-max mx-auto gap-4 sm:gap-6 px-4 sm:px-6">
+              {locations.map(loc => (
                 <div
-                  key={`${loc.id}-${index}`}
-                  className="relative w-40 h-52 sm:w-56 sm:h-72 flex-shrink-0 rounded-xl sm:rounded-2xl overflow-hidden shadow-md"
+                  key={loc.id}
+                  className="relative w-60 h-72 sm:w-72 sm:h-80 flex-shrink-0 snap-center rounded-xl sm:rounded-2xl overflow-hidden shadow-md"
                 >
                   <ImageWithFallback
                     displayWidth={320}
@@ -149,9 +115,8 @@ export function LocationCarousel() {
                   </div>
                 </div>
               ))}
-            </div>
           </div>
-        </>
+        </div>
       )}
     </section>
   );

@@ -20,28 +20,21 @@ import { motion, AnimatePresence } from 'framer-motion';
 // =============================
 // DATA CONFIGURATION
 // =============================
-// Only places in the events records and campuses the owner has confirmed.
-// No named NGO or company appears here: a name in this bar reads as an
-// endorsement, so it needs that organisation's actual work behind it.
+// Kinds of client and areas only. The owner does not publish the names of
+// the schools, universities or venues he works with.
 const partners = [
-  { name: 'AUB', type: 'school' },
+  { name: 'Universities', type: 'school' },
   { name: 'Tripoli', type: 'location' },
-  { name: 'BAU', type: 'school' },
+  { name: 'Schools', type: 'school' },
   { name: 'Beirut', type: 'location' },
-  { name: 'LIU', type: 'school' },
+  { name: 'Festivals', type: 'org' },
   { name: 'Koura', type: 'location' },
-  { name: 'USJ', type: 'school' },
+  { name: 'Birthdays', type: 'org' },
   { name: 'Akkar', type: 'location' },
-  { name: 'NDU', type: 'school' },
+  { name: 'Store openings', type: 'org' },
   { name: 'Chekka', type: 'location' },
-  { name: 'Lebanese University', type: 'school' },
-  { name: 'Amioun', type: 'location' },
-  { name: 'University of Balamand', type: 'school' },
-  { name: 'Kousba', type: 'location' },
   { name: 'Scout Groups', type: 'org' },
-  { name: 'Bqaakafra', type: 'location' },
   { name: 'NGOs & Associations', type: 'ngo' },
-  { name: 'Kalamoun', type: 'location' },
 ];
 
 // =============================
