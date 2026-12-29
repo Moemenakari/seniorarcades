@@ -56,6 +56,7 @@ export function CustomGamesPage() {
             'Prize wheels carrying your brand, your colours and your own prizes',
             'Carnival stands such as Smash Cans, ring toss and bucket toss',
             'Challenges for a store opening, a product launch or a sponsor corner',
+            'Matching vests and branding for the team running your event',
             'A matching set of games for a festival or a school fair',
           ],
         },

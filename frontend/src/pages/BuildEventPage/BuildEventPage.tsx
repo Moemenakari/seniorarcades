@@ -76,6 +76,15 @@ export function BuildYourEvent() {
   const [step, setStep] = useState(1);
   const [furthestStep, setFurthestStep] = useState(1);
   const [eventType, setEventType] = useState<string | null>(null);
+
+  // The home page links here with the occasion already chosen.
+  useEffect(() => {
+    const type = new URLSearchParams(window.location.search).get('type');
+    if (!EVENT_TYPES.some(e => e.key === type)) return;
+    setEventType(type);
+    setStep(2);
+    setFurthestStep(2);
+  }, []);
   const [budget, setBudget] = useState<number>(500);
   const [budgetInput, setBudgetInput] = useState('500');
   const [allGames, setAllGames] = useState<GameProduct[]>([]);

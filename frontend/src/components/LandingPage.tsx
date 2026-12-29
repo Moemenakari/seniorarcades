@@ -163,12 +163,12 @@ export function LandingPage({
       {gallery.length > 0 && (
         <section className="pt-16 sm:pt-20">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {gallery.map(image => (
                 <figure key={image.src}>
                   <img src={image.src} alt={image.alt} width={image.width} height={image.height}
                     loading="lazy" decoding="async"
-                    className="w-full aspect-[4/5] object-contain rounded-2xl border border-gray-200" style={{ backgroundColor: '#f9f9f9' }} />
+                    className={`w-full aspect-[4/5] ${image.src.startsWith('/images/events/') ? 'object-cover' : 'object-contain'} rounded-2xl border border-gray-200`} style={{ backgroundColor: image.background ?? '#f9f9f9' }} />
                   <figcaption className="mt-3 font-bold" style={{ fontFamily: 'Montserrat, sans-serif', color: '#1a2332' }}>
                     {image.name}
                   </figcaption>

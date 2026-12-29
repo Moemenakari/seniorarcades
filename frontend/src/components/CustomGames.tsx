@@ -26,7 +26,7 @@ const STEPS = [
 
 export function CustomGames() {
   return (
-    <section id="custom-games" className="relative overflow-hidden py-14 sm:py-24 text-white" style={{ backgroundColor: '#1a2332' }}>
+    <section id="custom-games" className="relative overflow-hidden py-10 sm:py-16 text-white" style={{ backgroundColor: '#1a2332' }}>
       <div className="absolute inset-0 opacity-25 pointer-events-none"
         style={{ backgroundImage: 'radial-gradient(circle at 15% 20%, #E53935 0%, transparent 45%), radial-gradient(circle at 85% 80%, #FFD700 0%, transparent 40%)' }} />
 
@@ -35,28 +35,28 @@ export function CustomGames() {
           <p className="text-sm font-bold uppercase tracking-widest mb-4" style={{ color: '#FFD700', fontFamily: 'Open Sans, sans-serif' }}>
             Custom-made games
           </p>
-          <h2 className="text-4xl sm:text-6xl lg:text-7xl leading-[1.05]" style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 800 }}>
+          <h2 className="text-3xl sm:text-5xl leading-[1.1]" style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 800 }}>
             You imagine the game.
             <span className="block" style={{ color: '#FFD700' }}>We make it real.</span>
           </h2>
-          <p lang="ar" dir="rtl" className="mt-5 text-2xl sm:text-3xl text-left" style={{ fontWeight: 700 }}>
+          <p lang="ar" dir="rtl" className="mt-3 text-xl sm:text-2xl text-left" style={{ fontWeight: 700 }}>
             تخيّل اللعبة، ونحنا منصنعها
           </p>
           <p className="mt-4 max-w-2xl text-base sm:text-lg text-white/80 leading-relaxed" style={{ fontFamily: 'Open Sans, sans-serif' }}>
-            Prize wheels, carnival stands, branded challenges for your opening or festival. If it entertains people, we can design it and build it for you in Lebanon.
+            Prize wheels, carnival stands, even your team's vests. If it entertains people, we can design it and build it for you in Lebanon.
           </p>
         </motion.div>
 
-        <div className="mt-10 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-8">
+        <div className="mt-8 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible">
           {CUSTOM_DESIGNS.map((design, index) => (
-            <motion.figure key={design.src} className="rounded-3xl overflow-hidden bg-white shadow-2xl"
+            <motion.figure key={design.src} className="w-[78%] flex-shrink-0 snap-start sm:w-auto rounded-2xl overflow-hidden bg-white"
               initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
               transition={{ delay: index * 0.12, duration: 0.55 }}>
               <img src={design.src} alt={design.alt} width={design.width} height={design.height}
-                loading="lazy" decoding="async" className="w-full aspect-[4/5] object-contain" style={{ backgroundColor: '#f9f9f9' }} />
-              <figcaption className="px-5 py-4 flex items-center justify-between gap-3" style={{ color: '#1a2332' }}>
-                <span className="text-lg" style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 800 }}>{design.name}</span>
-                <span className="text-xs font-bold whitespace-nowrap px-3 py-1 rounded-full bg-gray-100 text-gray-600">Design concept</span>
+                loading="lazy" decoding="async" className="w-full aspect-[4/5] object-contain" style={{ backgroundColor: design.background ?? '#f9f9f9' }} />
+              <figcaption className="px-4 py-3" style={{ color: '#1a2332' }}>
+                <span className="block text-base" style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 800 }}>{design.name}</span>
+                <span className="text-xs font-semibold text-gray-500">Design concept</span>
               </figcaption>
             </motion.figure>
           ))}

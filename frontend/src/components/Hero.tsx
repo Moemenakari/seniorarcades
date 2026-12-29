@@ -4,8 +4,8 @@
  * ============================================================
  * Final Graduation Project Refactor
  * Purpose: High-impact introduction to the NLG brand.
- * Features: 75vh background image, contrast overlay,
- * compact mobile-first layout, and Material UI icons.
+ * Features: sliding event photos beside the headline (above it
+ * on phones), and Material UI icons.
  * ============================================================
  */
 
@@ -13,11 +13,11 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import SportsEsportsIcon from '@mui/icons-material/SportsEsports';
-import BuildIcon from '@mui/icons-material/Build';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import SportsScoreIcon from '@mui/icons-material/SportsScore';
 import CelebrationIcon from '@mui/icons-material/Celebration';
 import ThumbUpAltIcon from '@mui/icons-material/ThumbUpAlt';
+import { HeroSlideshow } from './HeroSlideshow';
 import { useGameCount } from '../hooks/useGameCount';
 
 export function Hero() {
@@ -30,35 +30,13 @@ export function Hero() {
   };
 
   return (
-    <section className="relative flex items-center overflow-hidden" style={{ height: '75vh', minHeight: '520px' }}>
-      
-      {/* =============================
-          1. BACKGROUND IMAGE + OVERLAY
-          ============================= */}
-      {/* The image size is picked by a media query in index.css (.hero-bg),
-          not here: the page is pre-rendered, so a JS choice would bake one
-          size into the HTML for every visitor. */}
-      <div
-        className="hero-bg absolute inset-0 z-0"
-        style={{
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
-      >
-        <div 
-          className="absolute inset-0" 
-          style={{ 
-            background: 'linear-gradient(135deg, rgba(26,35,50,0.92) 0%, rgba(26,35,50,0.75) 50%, rgba(229,57,53,0.3) 100%)',
-          }} 
-        />
+    <section className="relative overflow-hidden lg:grid lg:grid-cols-[5fr_7fr] lg:min-h-[640px] lg:h-[82vh] lg:max-h-[820px]" style={{ backgroundColor: '#1a2332' }}>
+      <div className="h-[56vh] min-h-[340px] max-h-[520px] lg:h-full lg:max-h-none lg:order-2">
+        <HeroSlideshow />
       </div>
 
-      {/* Decorative accent shapes */}
-      <div className="absolute top-0 right-0 w-72 h-72 rounded-full opacity-[0.04] pointer-events-none" style={{ backgroundColor: '#FFD700', transform: 'translate(30%, -30%)' }} />
-      <div className="absolute bottom-0 left-0 w-56 h-56 rounded-full opacity-[0.06] pointer-events-none" style={{ backgroundColor: '#E53935', transform: 'translate(-30%, 30%)' }} />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-12 sm:pb-0">
-        <div className="max-w-2xl lg:max-w-3xl">
+      <div className="flex items-center px-4 sm:px-6 lg:pl-8 xl:pl-12 lg:pr-8 py-8 lg:py-6">
+        <div className="max-w-2xl">
 
           {/* =============================
               2. CONTENT
@@ -88,7 +66,7 @@ export function Hero() {
 
             {/* Main Title — compact on mobile */}
             <h1
-              className="text-[28px] sm:text-4xl lg:text-5xl xl:text-6xl leading-[1.15] text-white pt-8 sm:pt-4"
+              className="text-[32px] sm:text-5xl lg:text-[44px] xl:text-[54px] leading-[1.1] text-white"
               style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 800 }}
             >
               {/* Covers both rent and buy. The rental-only phrase belongs to
@@ -100,7 +78,7 @@ export function Hero() {
             </h1>
 
             <h2
-              className="text-lg sm:text-xl lg:text-2xl text-white/90 dir-rtl"
+              className="text-lg sm:text-xl text-white/90 text-left"
               style={{ fontFamily: 'Montserrat, sans-serif', fontWeight: 600, direction: 'rtl' }}
             >
               نوفر ألعاب أركيد وكرنفال احترافية لجميع الإيفنتات والمهرجانات في لبنان
@@ -108,54 +86,28 @@ export function Hero() {
 
             {/* Description — small and readable on mobile */}
             <p
-              className="text-base sm:text-lg lg:text-xl text-gray-200 leading-relaxed max-w-2xl font-bold italic"
+              className="text-base sm:text-lg text-gray-200 leading-relaxed"
               style={{ fontFamily: 'Open Sans, sans-serif' }}
             >
               Boxing, basketball, shooting games, inflatables & more for parties, corporate events & festivals.
-              We also sell arcade machines and place them in venues on revenue share.
-              <br className="hidden sm:block" />
+              {' '}<br className="hidden sm:block" />
               Call or WhatsApp: <span className="text-[#FFD700]">03 919 876</span>. Book now!
             </p>
 
             {/* Call to Actions — compact buttons on mobile */}
             <div className="flex flex-row gap-2.5 sm:gap-3 pt-1">
-              <motion.button
-                onClick={scrollToCatalog}
-                className="flex items-center justify-center gap-2 px-4 py-2.5 sm:px-6 sm:py-3 rounded-xl text-[#1a2332] shadow-lg"
-                style={{
-                  fontFamily: 'Montserrat, sans-serif',
-                  fontWeight: 700,
-                  backgroundColor: '#FFD700',
-                  fontSize: '13px',
-                }}
-                whileHover={{ scale: 1.04, backgroundColor: '#fff' }}
-                whileTap={{ scale: 0.97 }}
-              >
-                <SportsEsportsIcon style={{ fontSize: 18 }} />
-                <span className="sm:text-sm">Explore Catalog</span>
-              </motion.button>
-
-              <Link to="/services">
-                <motion.button
-                  className="flex items-center justify-center gap-2 px-4 py-2.5 sm:px-6 sm:py-3 rounded-xl border border-white/30 text-white"
-                  style={{
-                    fontFamily: 'Montserrat, sans-serif',
-                    fontWeight: 700,
-                    backgroundColor: 'rgba(255,255,255,0.08)',
-                    backdropFilter: 'blur(8px)',
-                    fontSize: '13px',
-                  }}
-                  whileHover={{
-                    backgroundColor: 'rgba(255,255,255,0.18)',
-                    borderColor: 'white',
-                    scale: 1.04,
-                  }}
-                  whileTap={{ scale: 0.97 }}
-                >
-                  <BuildIcon style={{ fontSize: 16 }} />
-                  <span className="sm:text-sm">Our Services</span>
-                </motion.button>
+              <Link to="/build-your-event"
+                className="flex items-center justify-center gap-2 px-4 sm:px-5 py-3 whitespace-nowrap rounded-xl text-[#1a2332] text-sm font-bold bg-[#FFD700] hover:bg-white transition-colors"
+                style={{ fontFamily: 'Montserrat, sans-serif' }}>
+                <CelebrationIcon style={{ fontSize: 18 }} />
+                Build your event
               </Link>
+              <button type="button" onClick={scrollToCatalog}
+                className="flex items-center justify-center gap-2 px-4 sm:px-5 py-3 whitespace-nowrap rounded-xl border border-white/40 text-white text-sm font-bold hover:bg-white/10 transition-colors"
+                style={{ fontFamily: 'Montserrat, sans-serif' }}>
+                <SportsEsportsIcon style={{ fontSize: 18 }} />
+                See the games
+              </button>
             </div>
 
             {/* Performance Stats — mini cards */}
