@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import PhoneIcon from '@mui/icons-material/Phone';
@@ -7,6 +7,7 @@ import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import StarIcon from '@mui/icons-material/Star';
 import SendIcon from '@mui/icons-material/Send';
 import { Seo } from '../../components/Seo';
+import { API_BASE_URL } from '../../config';
 
 const SITE_URL = 'https://nlgarcadesforevents.vercel.app';
 
@@ -30,6 +31,21 @@ const founderSchema = {
 export function AboutUs() {
   const [showQuickForm, setShowQuickForm] = useState(false);
   const [quickForm, setQuickForm] = useState({ name: '', phone: '' });
+  // The real review count and average, from the same reviews the home page
+  // shows, so this page never claims more reviews than exist.
+  const [reviewStats, setReviewStats] = useState<{ count: number; average: string } | null>(null);
+
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/ratings/platform/public`)
+      .then(r => r.json())
+      .then(data => {
+        const list: { rating: number }[] = data?.success && Array.isArray(data.ratings) ? data.ratings : [];
+        if (!list.length) return;
+        const avg = list.reduce((sum, r) => sum + Number(r.rating || 0), 0) / list.length;
+        setReviewStats({ count: list.length, average: avg.toFixed(1) });
+      })
+      .catch(() => {});
+  }, []);
 
   const handleWhatsApp = () => {
     const waMsg = 'Hello! I am contacting you from the Next Level Game website. I would like to request an event.';
@@ -87,7 +103,7 @@ export function AboutUs() {
                   </div>
                   <div>
                     <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-0.5">Phone Number</h4>
-                    <p className="text-base font-semibold text-[#1a2332]">03 919 876</p>
+                    <a href="tel:+9613919876" className="text-base font-semibold text-[#1a2332] hover:underline">03 919 876</a>
                   </div>
                 </div>
                 
@@ -105,16 +121,20 @@ export function AboutUs() {
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-gray-100">
-              <h4 className="text-sm font-bold text-[#1a2332] mb-3">User Rating</h4>
-              <div className="flex items-center gap-2">
-                <div className="flex text-[#FFD700]">
-                  <StarIcon /> <StarIcon /> <StarIcon /> <StarIcon /> <StarIcon />
+            {reviewStats && (
+              <div className="mt-8 pt-6 border-t border-gray-100">
+                <h4 className="text-sm font-bold text-[#1a2332] mb-3">Customer Rating</h4>
+                <div className="flex items-center gap-2">
+                  <div className="flex text-[#FFD700]">
+                    {[1, 2, 3, 4, 5].map(star => (
+                      <StarIcon key={star} style={{ color: star <= Math.round(Number(reviewStats.average)) ? '#FFD700' : '#d1d5db' }} />
+                    ))}
+                  </div>
+                  <span className="font-bold text-[#1a2332] text-lg">{reviewStats.average}</span>
+                  <span className="text-gray-400 text-sm">({reviewStats.count} {reviewStats.count === 1 ? 'review' : 'reviews'})</span>
                 </div>
-                <span className="font-bold text-[#1a2332] text-lg">5.0</span>
-                <span className="text-gray-400 text-sm">(120+ Reviews)</span>
               </div>
-            </div>
+            )}
           </motion.div>
 
           {/* Request Event Section */}

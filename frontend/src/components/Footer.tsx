@@ -108,14 +108,16 @@ export function Footer() {
                   className="w-5 h-5"
                   style={{ color: "#FFD700" }}
                 />
-                <span
+                <a
+                  href="tel:+9613919876"
+                  className="hover:underline"
                   style={{
                     fontFamily: "Open Sans, sans-serif",
                     fontWeight: 400,
                   }}
                 >
                   03 919 876
-                </span>
+                </a>
               </div>
               <div className="flex items-center gap-3">
                 <MapPin

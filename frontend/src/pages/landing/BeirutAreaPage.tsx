@@ -6,7 +6,7 @@
  * Beirut", "games for store opening Beirut".
  *
  * Built from what the owner confirmed directly — store openings in
- * Beirut, AUB and USJ — and from the Beirut partner placement in
+ * Beirut and its universities — and from the Beirut partner placement in
  * the events records. Client names are left out.
  * ============================================================
  */
@@ -52,8 +52,8 @@ export function BeirutArea() {
           body: 'We have supplied games for store openings in Beirut. An opening on a Beirut street competes with traffic, noise and every other shop front, so the machines have to stop people walking: King of the Hammer is heard from down the street, a boxing machine gets strangers competing, and a claw or prize machine gives people a reason to come back. Street frontage is tight, so we plan with you how much pavement you can use and where the queue goes.',
         },
         {
-          heading: 'University events at AUB and USJ',
-          body: 'In Beirut we have worked with the American University of Beirut and Université Saint-Joseph. Student crowds arrive in bursts between classes, so we pick machines with short rounds and a visible score — the combination that turns a queue into a competition on an activity day.',
+          heading: 'University events in Beirut',
+          body: 'In Beirut we have worked with several universities. Student crowds arrive in bursts between classes, so we pick machines with short rounds and a visible score — the combination that turns a queue into a competition on an activity day.',
         },
         {
           heading: 'Machines for Beirut venues',
@@ -74,8 +74,8 @@ export function BeirutArea() {
           answer: 'Yes, we have supplied store openings in Beirut. We choose machines that stop people on the street, such as King of the Hammer and the boxing machine, and plan the setup around the frontage you have.',
         },
         {
-          question: 'Which Beirut universities have you worked with?',
-          answer: 'In Beirut we have worked with the American University of Beirut and Université Saint-Joseph. Across Lebanon we have also worked with BAU, LIU, NDU, the Lebanese University and the University of Balamand.',
+          question: 'Have you worked with universities in Beirut?',
+          answer: 'Yes. In Beirut we have worked with several universities, and across Lebanon with more than 20 schools, high schools and universities.',
         },
         {
           question: 'Can you place a machine in my Beirut café or shop?',

@@ -8,6 +8,7 @@ import { Seo } from '../../components/Seo';
 import { API_BASE_URL } from '../../config';
 import { productAlt } from '../../utils/productAlt';
 import { useGameCount, gamesPhrase } from '../../hooks/useGameCount';
+import { formatSpace, formatPower, cleanBadge } from '../../utils/gameSpecs';
 
 type LabelType = 'new' | 'trend' | 'sale';
 interface Game {
@@ -17,7 +18,9 @@ interface Game {
   has_coins?: number; rent_price?: string; min_price?: number; max_price?: number; image_url2?: string; image_url3?: string;
 }
 
-const CATEGORIES = ['All', 'General', 'Fighting', 'Racing', 'Simulators', 'Retro', 'VR', 'Kiddie', 'Redemption'];
+// Order the category filter follows. Only categories that at least one game
+// uses are shown, so a visitor never picks a filter that returns nothing.
+const CATEGORY_ORDER = ['General', 'Fighting', 'Racing', 'Simulators', 'Retro', 'VR', 'Kiddie', 'Redemption'];
 const SUITABILITIES = [
   { key: 'all', label: 'All Events' },
   { key: 'university', label: 'University' },
@@ -37,6 +40,19 @@ export function Catalog() {
   const [category, setCategory] = useState('All');
   const [suitability, setSuitability] = useState('all');
   const [popularOnly, setPopularOnly] = useState(false);
+  const [categories, setCategories] = useState<string[]>(['All']);
+
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/products`)
+      .then(r => r.json())
+      .then((data: any[]) => {
+        const used = new Set((Array.isArray(data) ? data : []).map(item => item.category).filter(Boolean));
+        const ordered = CATEGORY_ORDER.filter(c => used.has(c));
+        const extra = Array.from(used).filter(c => !CATEGORY_ORDER.includes(c)).sort();
+        setCategories(['All', ...ordered, ...extra]);
+      })
+      .catch(() => {});
+  }, []);
 
   const fetchGames = useCallback(() => {
     setLoading(true);
@@ -55,8 +71,8 @@ export function Catalog() {
           status: item.status,
           is_featured: item.is_featured,
           badge: item.badge,
-          space_required: item.space_required,
-          electricity_amount: item.needs_electricity ? item.electricity_amount || '220V' : 'No Power',
+          space_required: formatSpace(item.space_required),
+          electricity_amount: formatPower(item.electricity_amount, !!item.needs_electricity),
           has_coins: item.has_coins,
           rent_price: item.rent_price,
           min_price: item.min_price,
@@ -115,7 +131,7 @@ export function Catalog() {
           <select value={category} onChange={e => setCategory(e.target.value)}
             className="px-3 py-2 rounded-xl border border-gray-200 text-sm font-semibold bg-white focus:outline-none"
             style={{ fontFamily: 'Open Sans, sans-serif', color: '#1a2332' }}>
-            {CATEGORIES.map(c => <option key={c}>{c}</option>)}
+            {categories.map(c => <option key={c}>{c}</option>)}
           </select>
           <select value={suitability} onChange={e => setSuitability(e.target.value)}
             className="px-3 py-2 rounded-xl border border-gray-200 text-sm font-semibold bg-white focus:outline-none"
@@ -164,7 +180,7 @@ export function Catalog() {
                     
                     <div className="absolute top-2 left-2 px-2.5 py-1 rounded-md shadow-md z-10" style={{ backgroundColor: '#1a2332' }}>
                       <span className="font-bold text-[10px] text-white tracking-widest uppercase" style={{ fontFamily: 'Open Sans, sans-serif' }}>
-                        {game.badge || game.category}
+                        {cleanBadge(game.badge) || game.category}
                       </span>
                     </div>
 
@@ -180,11 +196,11 @@ export function Catalog() {
                     
                     <div className="grid grid-cols-2 gap-2 mt-auto">
                       <div className="bg-gray-50 rounded-lg p-2 flex flex-col justify-center border border-gray-100">
-                        <p className="text-[9px] text-gray-400 font-bold uppercase mb-0.5" style={{ fontFamily: 'Open Sans, sans-serif' }}>Space (m³)</p>
+                        <p className="text-[9px] text-gray-400 font-bold uppercase mb-0.5" style={{ fontFamily: 'Open Sans, sans-serif' }}>Space</p>
                         <p className="text-[11px] font-semibold text-gray-700 truncate">{game.space_required || 'N/A'}</p>
                       </div>
                       <div className="bg-gray-50 rounded-lg p-2 flex flex-col justify-center border border-gray-100">
-                        <p className="text-[9px] text-gray-400 font-bold uppercase mb-0.5" style={{ fontFamily: 'Open Sans, sans-serif' }}>Power (AMP)</p>
+                        <p className="text-[9px] text-gray-400 font-bold uppercase mb-0.5" style={{ fontFamily: 'Open Sans, sans-serif' }}>Power</p>
                         <p className="text-[11px] font-semibold text-gray-700 truncate">{game.electricity_amount || 'N/A'}</p>
                       </div>
                       <div className="bg-gray-50 rounded-lg p-2 flex flex-col justify-center border border-gray-100">

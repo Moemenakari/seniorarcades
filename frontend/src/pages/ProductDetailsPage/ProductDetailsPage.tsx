@@ -8,6 +8,7 @@ import { AuthModal } from '../../components/AuthModal';
 import { Seo } from '../../components/Seo';
 import { RelatedGames } from '../../components/RelatedGames';
 import { getAuthToken } from '../../utils/authSession';
+import { formatSpace, formatPower, cleanBadge } from '../../utils/gameSpecs';
 import { API_BASE_URL } from '../../config';
 import { productAlt } from '../../utils/productAlt';
 
@@ -33,6 +34,7 @@ interface Product {
   max_price?: number;
   average_price?: number;
   electricity_amount?: string;
+  needs_electricity?: number | boolean;
   space_required?: string;
   availability?: string;
   status?: 'active' | 'hidden' | 'archived';
@@ -297,9 +299,9 @@ export function ProductDetails() {
               <span className="px-2.5 py-1 rounded-md bg-green-50 text-xs font-bold uppercase tracking-wider text-green-700">
                 {product.availability || (product.status === 'active' ? 'available' : 'unavailable')}
               </span>
-              {product.badge && product.badge !== 'None' ? (
+              {cleanBadge(product.badge) ? (
                 <span className="px-2.5 py-1 rounded-md bg-[#1a2332] text-xs font-bold uppercase tracking-wider text-white">
-                  {product.badge}
+                  {cleanBadge(product.badge)}
                 </span>
               ) : null}
             </div>
@@ -308,9 +310,15 @@ export function ProductDetails() {
                 {product.name} Rental in Lebanon
             </h1>
             <div className="flex items-center gap-1 mb-5">
-              <StarIcon style={{ fontSize: 18, color: '#FFD700' }} />
-              <span className="text-sm font-bold text-gray-700">{averageRating}</span>
-              <span className="text-xs text-gray-400">({ratings.length} reviews)</span>
+              {ratings.length > 0 ? (
+                <>
+                  <StarIcon style={{ fontSize: 18, color: '#FFD700' }} />
+                  <span className="text-sm font-bold text-gray-700">{averageRating}</span>
+                  <span className="text-xs text-gray-400">({ratings.length} {ratings.length === 1 ? 'review' : 'reviews'})</span>
+                </>
+              ) : (
+                <span className="text-xs text-gray-400">No reviews yet</span>
+              )}
             </div>
 
             {/* Price card: minimum, average and maximum daily rental price */}
@@ -348,11 +356,11 @@ export function ProductDetails() {
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5">
               <div className="bg-gray-50 rounded-xl border border-gray-100 p-3">
                 <p className="text-[11px] uppercase tracking-wider text-gray-500 font-bold">Space Required</p>
-                <p className="text-sm font-bold text-[#1a2332]">{product.space_required || 'N/A'}</p>
+                <p className="text-sm font-bold text-[#1a2332]">{formatSpace(product.space_required)}</p>
               </div>
               <div className="bg-gray-50 rounded-xl border border-gray-100 p-3">
-                <p className="text-[11px] uppercase tracking-wider text-gray-500 font-bold">Power (AMP)</p>
-                <p className="text-sm font-bold text-[#1a2332]">{product.electricity_amount || 'No power needed'}</p>
+                <p className="text-[11px] uppercase tracking-wider text-gray-500 font-bold">Power</p>
+                <p className="text-sm font-bold text-[#1a2332]">{formatPower(product.electricity_amount, !!product.needs_electricity)}</p>
               </div>
               <div className="bg-gray-50 rounded-xl border border-gray-100 p-3 col-span-2 sm:col-span-1">
                 <p className="text-[11px] uppercase tracking-wider text-gray-500 font-bold">Coin System</p>
