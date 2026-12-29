@@ -138,6 +138,21 @@
   }
 }
 
+/* Hero text sits at the bottom on phones and on the left on computers. */
+.hero-shade { background: linear-gradient(to top, rgba(13, 18, 28, 0.94) 0%, rgba(13, 18, 28, 0.72) 32%, transparent 68%); }
+.hero-backdrop { filter: blur(28px) brightness(0.45); transform: scale(1.15); }
+@media (min-width: 1024px) {
+  .hero-shade { background: linear-gradient(to right, rgba(13, 18, 28, 0.88) 0%, rgba(13, 18, 28, 0.6) 38%, transparent 62%); }
+  .hero-photo {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 22%);
+    mask-image: linear-gradient(to right, transparent, #000 22%);
+  }
+  .hero-photo-tall {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  }
+}
+
 /* Slow sideways drift on the current hero picture. */
 @keyframes hero-pan {
   from { object-position: 15% 50%; }
