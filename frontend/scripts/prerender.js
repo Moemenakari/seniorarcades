@@ -59,6 +59,9 @@ const MIME = {
   '.xml': 'application/xml', '.woff2': 'font/woff2',
 };
 
+/** Matches no route in App.tsx, so it renders the NotFound page. */
+const NOT_FOUND_ROUTE = '/404';
+
 const SITE_URL = 'https://nlgarcadesforevents.vercel.app';
 const API_URL = process.env.REACT_APP_API_URL || 'https://nlg-arcade-backend.onrender.com/api';
 
@@ -146,6 +149,9 @@ function serve() {
   }
 
   SHELL = fs.readFileSync(path.join(BUILD, 'index.html'));
+  // vercel.json serves this untouched shell for game pages that were not
+  // pre-rendered (added after the build, or the API was asleep).
+  fs.writeFileSync(path.join(BUILD, 'app-shell.html'), SHELL);
   const server = serve();
   const browser = await launchBrowser();
 
@@ -155,7 +161,7 @@ function serve() {
   const productRoutes = await getProductRoutes();
   const renderedProducts = [];
 
-  for (const route of [...ROUTES, ...productRoutes]) {
+  for (const route of [...ROUTES, NOT_FOUND_ROUTE, ...productRoutes]) {
     const page = await browser.newPage();
     try {
       await page.goto(`http://localhost:${PORT}${route}`, {
@@ -175,9 +181,13 @@ function serve() {
       const words = (await page.evaluate(() => document.getElementById('root')?.innerText || '')).trim().split(/\s+/).length;
       const title = await page.title();
 
-      const dir = route === '/' ? BUILD : path.join(BUILD, route);
-      fs.mkdirSync(dir, { recursive: true });
-      fs.writeFileSync(path.join(dir, 'index.html'), html);
+      // Vercel serves build/404.html, with a real 404 status, for any path
+      // that matches no file and no rewrite.
+      const file = route === NOT_FOUND_ROUTE
+        ? path.join(BUILD, '404.html')
+        : path.join(BUILD, route, 'index.html');
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, html);
       // A sitemap may only list canonical URLs. A game page that names a
       // dedicated page as canonical (the Human Claw Machine points to
       // /sponsorship) is rendered for visitors but left out of the sitemap.
