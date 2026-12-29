@@ -77,7 +77,7 @@ export function BuyMachines() {
         },
         {
           heading: 'Machines we know well',
-          body: 'We run the same categories of machines in our own rental fleet, every day, at real events across Lebanon. That is a useful filter when you are choosing: we know which units survive heavy public use, which ones keep a queue moving, and which ones children lose interest in quickly. The ones we run ourselves include the Human Claw Machine, King of the Hammer, boxing, air hockey, basketball, shooting, drift car, Reflex, Stopwatch, Pop Win and Hit Mickey Mouse.',
+          body: 'We run the same categories of machines in our own rental fleet, every day, at real events across Lebanon. That is a useful filter when you are choosing: we know which units survive heavy public use, which ones keep a queue moving, and which ones children lose interest in quickly. The ones we run ourselves include the Human Claw Machine, King of the Hammer, boxing, air hockey, basketball, shooting, drift car, Reflex, Stopwatch, Pop & Win and Whack-a-Mole.',
         },
         {
           heading: 'Not sure yet whether to buy or rent?',

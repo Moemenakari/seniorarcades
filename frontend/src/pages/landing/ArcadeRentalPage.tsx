@@ -73,9 +73,9 @@ export function ArcadeRental() {
           bullets: [
             'Human Claw Machine — the crane game played with a real person instead of a toy',
             'King of the Hammer — the strength tester with the climbing light tower',
-            'Boxing machine and Hit Mickey Mouse',
+            'Boxing machine and Whack-a-Mole',
             'Air hockey, basketball, shooting and drift car simulators',
-            'Reflex, Stopwatch and Pop Win prize games',
+            'Reflex, Stopwatch and Pop & Win prize games',
             'Inflatables and carnival stands for open-air events',
           ],
         },

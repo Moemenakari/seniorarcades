@@ -55,7 +55,7 @@ export function NgoEvents() {
           body: 'A community day usually means many children, a wide age range and a fixed number of hours. That points to machines with very short rounds and no learning curve:',
           bullets: [
             'Inflatables and carnival stands — the most children per hour',
-            'Hit Mickey Mouse, Pop Win and Stopwatch — a few seconds per turn',
+            'Whack-a-Mole, Pop & Win and Stopwatch — a few seconds per turn',
             'Basketball and air hockey — simple, two-player, no explanation needed',
             'King of the Hammer — the one that makes the day feel like an event',
           ],
@@ -80,7 +80,7 @@ export function NgoEvents() {
         },
         {
           question: 'Which games handle a large number of children in a few hours?',
-          answer: 'Machines with very short rounds and no learning curve: inflatables and carnival stands, Hit Mickey Mouse, Pop Win, Stopwatch, basketball and air hockey. They move the most children through in the least time.',
+          answer: 'Machines with very short rounds and no learning curve: inflatables and carnival stands, Whack-a-Mole, Pop & Win, Stopwatch, basketball and air hockey. They move the most children through in the least time.',
         },
         {
           question: 'What if the site has no reliable electricity?',
