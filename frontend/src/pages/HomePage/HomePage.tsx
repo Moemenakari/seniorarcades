@@ -27,6 +27,11 @@ export function Home() {
         title="Rent & Buy Arcade Games in Lebanon | Next Level Game"
         description="Rent or buy arcade and carnival games in Lebanon. Machines for festivals, universities, schools, store openings and birthdays, delivered across the country."
         canonical="/"
+        alternates={[
+          { hrefLang: 'en', path: '/' },
+          { hrefLang: 'ar', path: '/ar' },
+          { hrefLang: 'x-default', path: '/' },
+        ]}
       />
 
       {/* =============================

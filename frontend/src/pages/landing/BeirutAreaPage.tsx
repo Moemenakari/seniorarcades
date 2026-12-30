@@ -90,6 +90,7 @@ export function BeirutArea() {
         { label: 'Machines for your venue — revenue share', to: '/services/revenue-share' },
         { label: 'Tripoli & North Lebanon', to: '/areas/tripoli' },
         { label: 'Arcade game rental in Koura', to: '/areas/koura' },
+        { label: 'Jounieh, Jbeil & Batroun', to: '/areas/jounieh-batroun' },
       ]}
       jsonLd={[serviceSchema]}
       caseStudyPlaces={['Beirut']}

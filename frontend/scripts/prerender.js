@@ -52,6 +52,10 @@ const ROUTES = [
   '/areas/tripoli',
   '/areas/koura',
   '/areas/beirut',
+  // Service area on the coast road; no past events listed there
+  '/areas/jounieh-batroun',
+  // Arabic version of the home page, for searches in Arabic
+  '/ar',
 ];
 
 const MIME = {
