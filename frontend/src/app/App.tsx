@@ -34,6 +34,8 @@ const NgoEvents = lazy(() => import('../pages/landing/NgoEventsPage').then((m) =
 const TripoliArea = lazy(() => import('../pages/landing/TripoliAreaPage').then((m) => ({ default: m.TripoliArea })));
 const KouraArea = lazy(() => import('../pages/landing/KouraAreaPage').then((m) => ({ default: m.KouraArea })));
 const BeirutArea = lazy(() => import('../pages/landing/BeirutAreaPage').then((m) => ({ default: m.BeirutArea })));
+const CoastArea = lazy(() => import('../pages/landing/CoastAreaPage').then((m) => ({ default: m.CoastArea })));
+const ArabicHome = lazy(() => import('../pages/landing/ArabicHomePage').then((m) => ({ default: m.ArabicHome })));
 const NotFound = lazy(() => import('../pages/NotFoundPage/NotFoundPage').then((m) => ({ default: m.NotFound })));
 
 export default function App() {
@@ -61,6 +63,8 @@ export default function App() {
           <Route path="/areas/tripoli" element={<TripoliArea />} />
           <Route path="/areas/koura" element={<KouraArea />} />
           <Route path="/areas/beirut" element={<BeirutArea />} />
+          <Route path="/areas/jounieh-batroun" element={<CoastArea />} />
+          <Route path="/ar" element={<ArabicHome />} />
           <Route path="/sponsorship" element={<Sponsorship />} />
           <Route path="/build-your-event" element={<BuildYourEvent />} />
           <Route path="/product/:id" element={<ProductDetails />} />

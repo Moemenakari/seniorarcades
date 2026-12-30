@@ -38,6 +38,8 @@ const PAGE_LINKS = [
   { label: 'Tripoli & North', to: '/areas/tripoli' },
   { label: 'Koura', to: '/areas/koura' },
   { label: 'Beirut', to: '/areas/beirut' },
+  { label: 'Jounieh, Jbeil & Batroun', to: '/areas/jounieh-batroun' },
+  { label: 'بالعربي', to: '/ar' },
   { label: 'Leave a review', to: '/review' },
 ];
 

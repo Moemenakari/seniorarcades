@@ -111,6 +111,7 @@ export function TripoliArea() {
         { label: 'Arcade game rental in Beirut', to: '/areas/beirut' },
         { label: 'School fun days & fairs', to: '/events/schools' },
         { label: 'Complete festival supply', to: '/services/festival-supply' },
+        { label: 'Jounieh, Jbeil & Batroun', to: '/areas/jounieh-batroun' },
       ]}
       jsonLd={[serviceSchema]}
       caseStudyPlaces={['Tripoli', 'Kalamoun', 'Qalamoun', 'Akkar', 'Chekka', 'Bqaakafra', 'Bekaa Kafra', 'Minieh', 'Zgharta', 'Bsharri']}

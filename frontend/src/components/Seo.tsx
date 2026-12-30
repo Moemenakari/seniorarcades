@@ -21,18 +21,30 @@ interface SeoProps {
   jsonLd?: object | object[];
   /** Set true to keep a thin/error page (e.g. a missing product) out of search results. */
   noindex?: boolean;
+  /** Page language, written to <html lang>. Defaults to English. */
+  lang?: 'en' | 'ar';
+  /**
+   * Language versions of this page, for hreflang. List every version,
+   * this one included, so each page points to the others and to itself.
+   */
+  alternates?: { hrefLang: string; path: string }[];
 }
 
-export function Seo({ title, description, canonical, image = DEFAULT_IMAGE, jsonLd, noindex }: SeoProps) {
+export function Seo({ title, description, canonical, image = DEFAULT_IMAGE, jsonLd, noindex, lang = 'en', alternates = [] }: SeoProps) {
   const url = `${SITE_URL}${canonical}`;
   const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
   return (
     <Helmet>
+      <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} />
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
       {noindex && <meta name="robots" content="noindex, follow" />}
+      {alternates.map(alt => (
+        <link key={alt.hrefLang} rel="alternate" hrefLang={alt.hrefLang} href={`${SITE_URL}${alt.path}`} />
+      ))}
+      <meta property="og:locale" content={lang === 'ar' ? 'ar_LB' : 'en_LB'} />
 
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
