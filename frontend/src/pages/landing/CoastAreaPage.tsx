@@ -85,7 +85,7 @@ export function CoastArea() {
         },
         {
           question: 'Can the games be set up outdoors at a seaside festival?',
-          answer: 'Yes, with planning. Electronic machines need a covered spot and steady power, and the Human Claw Machine needs a covered area of about 3 × 3 metres. We go through the space and the power supply with you before the event.',
+          answer: 'Yes, with planning. Electronic machines are safest under cover with steady power, and the Human Claw Machine needs a covered area of about 3 × 3 metres. We go through the space and the power supply with you before the event.',
         },
         {
           question: 'How much does it cost to rent arcade games in Jounieh or Batroun?',
